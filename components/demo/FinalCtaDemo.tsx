@@ -1,6 +1,6 @@
 import WijsNaar from "./WijsNaar";
 
-const punten = ["Je procesoverzicht binnen 5 werkdagen", "Eerste agent op dag 10", "In je eigen accounts"];
+const punten = ["Gratis implementatieplan binnen 5 werkdagen", "Eerste agent op dag 10", "In je eigen accounts"];
 
 export default function FinalCtaDemo() {
   return (
@@ -23,9 +23,9 @@ export default function FinalCtaDemo() {
         </h2>
 
         <p className="text-lg md:text-xl text-gray-500 leading-[1.6] mt-7 max-w-2xl mx-auto">
-          Wij vragen door, jij levert de cijfers. Binnen vijf werkdagen krijg
-          je je eigen procesoverzicht: jouw keten van aanvraag tot betaling, met de plekken erin
-          gemarkeerd waar het nu met de hand gaat. Ook als je verder niets met ons doet.
+          Wij vragen door, jij vertelt hoe het nu loopt. Binnen vijf werkdagen krijg je een
+          implementatieplan voor het proces of de organisatie die we bespraken: wat eruit kan, welke
+          agents dat doen en in welke volgorde. Gratis, ook als je daarna niet met ons verder gaat.
         </p>
 
         <p className="mt-8 text-[15px] text-gray-500 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">

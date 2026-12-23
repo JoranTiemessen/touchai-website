@@ -130,7 +130,7 @@ export default function RekenAgent() {
         </WijsNaar>
       </div>
       <p className="text-[11.5px] text-gray-400 leading-snug px-1 pt-3">
-        Uurkosten standaard €47,60: gemiddelde loonkosten per gewerkt uur in Nederland, CBS 2025. Agent neemt 80% over: de grens uit onze garantie.
+        Na het gesprek krijg je gratis een implementatieplan, ook als je niet met ons verder gaat. Uurkosten standaard €47,60: gemiddelde loonkosten per gewerkt uur in Nederland, CBS 2025. Agent neemt 80% over: de grens uit onze garantie.
       </p>
     </div>
   );
