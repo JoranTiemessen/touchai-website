@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import Image from "next/image";
 import { zichtbareCases } from "@/lib/cases";
 
 const Logo3D = dynamic(() => import("./Logo3D"), { ssr: false, loading: () => <div className="h-full w-full" /> });
@@ -26,7 +27,13 @@ export default function KlantCases() {
           {cases.map((c) => (
             <Link key={c.slug} href={`/cases/${c.slug}`} data-case className="case-kaart group block rounded-2xl bg-white overflow-hidden">
               <div className="relative h-[220px] case-podium">
-                <Logo3D slug={c.slug} naam={c.naam} />
+                {c.logo3d ? (
+                  <Logo3D slug={c.slug} naam={c.naam} />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center px-10">
+                    <Image src={c.logo} alt={`Logo ${c.naam}`} width={320} height={90} className="case-logo-plat w-auto max-w-full h-14 object-contain" />
+                  </div>
+                )}
               </div>
               <div className="p-6 border-t border-gray-100">
                 <div className="label-mono mb-2" style={{ color: "#8A94A6" }}>{c.sector}</div>

@@ -7,6 +7,7 @@ export type Case = {
   plaats: string;
   website: string;
   logo: string; // pad in public/
+  logo3d: boolean; // 3D op de homepagekaart; anders het platte logo (scherper bij donkere of fijne logo's)
   contact: { naam: string; rol: string };
   kaart: string;
   kop: string;
@@ -26,6 +27,7 @@ export const cases: Case[] = [
     plaats: "",
     website: "https://www.methaplanet.com",
     logo: "/logos/methaplanet.png",
+    logo3d: false,
     contact: { naam: "Xander Sandell", rol: "CEO MethaPlanet" },
     kaart: "Eén brein, tientallen agents in teams. Zo draait een team van vijf het werk rondom projecten in heel Europa.",
     kop: "Vijf mensen, één brein, tientallen agents.",
@@ -50,6 +52,7 @@ export const cases: Case[] = [
     plaats: "Bunnik",
     website: "https://leasetoppers.nl",
     logo: "/logos/leasetoppers.svg",
+    logo3d: false,
     contact: { naam: "Harry Noorlander", rol: "directeur LeaseToppers" },
     kaart: "Aanvragen gecheckt, opgevolgd en gekwalificeerd op kredietwaardigheid. Harry beslist alleen nog.",
     kop: "Van aanvraag tot klaar dossier, zonder dat iemand erachteraan hoeft.",
@@ -74,6 +77,7 @@ export const cases: Case[] = [
     plaats: "Veenendaal",
     website: "https://www.jtschoonmaak.nl",
     logo: "/logos/jt-schoonmaak.svg",
+    logo3d: true,
     contact: { naam: "Elroy Trommelen", rol: "eigenaar JT Schoonmaak" },
     kaart: "Werkbonnen op de juiste factuur, elk bedrag gecontroleerd, herinneringen die vanzelf gaan. Elroy kijkt na en drukt op versturen.",
     kop: "De administratie loopt, Elroy kijkt na.",

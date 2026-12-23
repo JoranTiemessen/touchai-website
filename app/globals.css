@@ -434,3 +434,6 @@ p { text-wrap: pretty; }
   .cv-vink, .cv-stempel, .cv-eind { opacity: 1; }
   .cv-kaart { transform: translateX(410px); }
 }
+
+.case-logo-plat { filter: drop-shadow(0 10px 18px rgba(11,18,32,0.10)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.case-kaart:hover .case-logo-plat { transform: translateY(-4px) scale(1.03); }
