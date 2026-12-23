@@ -8,16 +8,36 @@ export default function WijsNaar({
   children,
   kant = "links",
   donker = false,
+  onder = false,
+  herhaal = false,
+  maat = 40,
   className = "",
 }: {
   children: ReactNode;
   kant?: "links" | "rechts";
   donker?: boolean;
+  onder?: boolean; // ballon onder de agent (bijv. in de navigatie)
+  herhaal?: boolean; // ballon komt af en toe terug in plaats van te blijven staan
+  maat?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [fase, setFase] = useState<0 | 1 | 2>(0); // 0 = nog niet in beeld, 1 = "Hey!", 2 = "Klik maar"
   const [hover, setHover] = useState(false);
+  const [zichtbaar, setZichtbaar] = useState(true);
+
+  useEffect(() => {
+    if (!herhaal || fase < 2) return;
+    // ritme: 4s zichtbaar, 9s weg
+    let stop = false;
+    const lus = (z: boolean) => {
+      if (stop) return;
+      setZichtbaar(z);
+      window.setTimeout(() => lus(!z), z ? 4000 : 9000);
+    };
+    window.setTimeout(() => lus(false), 4000);
+    return () => { stop = true; };
+  }, [herhaal, fase]);
 
   useEffect(() => {
     const el = ref.current;
@@ -44,8 +64,8 @@ export default function WijsNaar({
 
   const agent = (
     <span className={`wijs-agent ${fase > 0 ? "is-in" : ""} ${kant === "rechts" ? "is-rechts" : "is-links"}`} aria-hidden="true">
-      <span className={`wijs-ballon ${donker ? "is-donker" : ""} ${fase > 0 ? "is-aan" : ""}`}>{tekst}</span>
-      <AgentFiguur maat={40} wijst links={kant === "rechts"} />
+      <span className={`wijs-ballon ${donker ? "is-donker" : ""} ${onder ? "is-onder" : ""} ${fase > 0 && (zichtbaar || hover) ? "is-aan" : ""}`}>{tekst}</span>
+      <AgentFiguur maat={maat} wijst links={kant === "rechts"} />
     </span>
   );
 

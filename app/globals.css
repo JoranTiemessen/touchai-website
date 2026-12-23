@@ -400,3 +400,5 @@ p { text-wrap: pretty; }
   .agent-figuur .agent-wijs { animation: none; }
   .demo-rebrand .wijs-agent { transition: none; }
 }
+.demo-rebrand .wijs-ballon.is-onder { bottom: auto; top: calc(100% + 14px); transform: translateY(-4px); }
+.demo-rebrand .wijs-ballon.is-onder.is-aan { transform: none; }

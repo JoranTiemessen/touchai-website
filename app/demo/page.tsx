@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
+import NavbarDemo from "@/components/demo/NavbarDemo";
 import HeroDemo from "@/components/demo/HeroDemo";
 import AgentTrio from "@/components/demo/AgentTrio";
 import TrustDemo from "@/components/demo/TrustDemo";
@@ -25,7 +25,7 @@ export const metadata: Metadata = { title: "Demo", robots: { index: false, follo
 export default function Demo() {
   return (
     <main className="relative demo-rebrand">
-      <Navbar />
+      <NavbarDemo />
       <HeroDemo />
       <TrustDemo />
       <Reveal><KetenAgent /></Reveal>
