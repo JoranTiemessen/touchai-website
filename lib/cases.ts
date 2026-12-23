@@ -26,7 +26,7 @@ export const cases: Case[] = [
     plaats: "",
     website: "https://www.methaplanet.com",
     logo: "/logos/methaplanet.png",
-    contact: { naam: "Xander", rol: "MethaPlanet" },
+    contact: { naam: "Xander Sandell", rol: "CEO MethaPlanet" },
     kaart: "Eén brein, tientallen agents in teams. Zo draait een team van vijf het werk rondom projecten in heel Europa.",
     kop: "Vijf mensen, één brein, tientallen agents.",
     intro:
@@ -34,7 +34,7 @@ export const cases: Case[] = [
     stappen: [
       { titel: "Eén brein", tekst: "Alles wat het bedrijf weet over projecten, partners, markt en beleid staat op één plek, en elke agent leest en schrijft erin." },
       { titel: "Agents in teams", tekst: "Daarop draaien tientallen agents in teams die samenwerken: mail, kennis, markt, financiën en projecten. Wat de ene agent leert, weet de rest ook." },
-      { titel: "METIS als gezicht", tekst: "Het team praat met METIS. Zij begint de dag met wat er speelt, zet antwoorden klaar en voert uit zodra iemand ja zegt." },
+      { titel: "Een eigen PA", tekst: "Het team werkt met een persoonlijke assistent die de dag begint met wat er speelt, antwoorden klaarzet en uitvoert zodra iemand ja zegt." },
       { titel: "Bewaakt", tekst: "Elke ochtend zien wij of alles gedraaid heeft. Valt er iets uit, dan weten wij het eerst." },
     ],
     resultaat: "Met vijf mensen bedient MethaPlanet tientallen landen en partijen, en het werk daaromheen ligt bij de agents.",

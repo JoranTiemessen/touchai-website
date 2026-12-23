@@ -38,8 +38,8 @@ export default function CasePage({ params }: { params: { slug: string } }) {
           <div>
             <Link href="/#cases" className="label-mono inline-block mb-6" style={{ color: "#3474A0" }}>← Klantcases</Link>
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-12 px-4 rounded-xl bg-white border border-gray-100 flex items-center">
-                <Image src={c.logo} alt={`Logo ${c.naam}`} width={160} height={40} className="h-7 w-auto object-contain" />
+              <div className="h-20 px-6 rounded-2xl bg-white border border-gray-100 flex items-center">
+                <Image src={c.logo} alt={`Logo ${c.naam}`} width={260} height={64} className="h-11 md:h-12 w-auto object-contain" />
               </div>
               <div>
                 <div className="label-mono" style={{ color: "#8A94A6" }}>{c.sector}{c.plaats ? ` · ${c.plaats}` : ""}</div>
@@ -90,7 +90,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {andere.map((a) => (
                 <Link key={a.slug} href={`/cases/${a.slug}`} className="group rounded-2xl bg-white border border-gray-100 p-6 flex items-center gap-5">
-                  <Image src={a.logo} alt={`Logo ${a.naam}`} width={120} height={32} className="h-6 w-auto object-contain" />
+                  <Image src={a.logo} alt={`Logo ${a.naam}`} width={120} height={32} className="h-9 w-auto object-contain" />
                   <span className="text-[15px] text-gray-500 leading-[1.6] flex-1">{a.kaart}</span>
                   <span className="text-brand-500 transition-transform group-hover:translate-x-1">→</span>
                 </Link>

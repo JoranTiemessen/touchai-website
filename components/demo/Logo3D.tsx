@@ -81,7 +81,7 @@ export default function Logo3D({ slug, naam, kleur = "#4A8EBB" }: { slug: string
         const box = new THREE.Box3().setFromObject(svgGroep);
         const maat = box.getSize(new THREE.Vector3());
         const midden = box.getCenter(new THREE.Vector3());
-        const schaal = Math.min(5.2 / maat.x, 2.4 / maat.y);
+        const schaal = Math.min(6.4 / maat.x, 3.0 / maat.y);
         const houder = new THREE.Group();
         svgGroep.position.sub(midden);
         houder.add(svgGroep);

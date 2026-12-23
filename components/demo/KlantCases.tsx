@@ -25,7 +25,7 @@ export default function KlantCases() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cases.map((c) => (
             <Link key={c.slug} href={`/cases/${c.slug}`} data-case className="case-kaart group block rounded-2xl bg-white overflow-hidden">
-              <div className="relative h-[200px] case-podium">
+              <div className="relative h-[220px] case-podium">
                 <Logo3D slug={c.slug} naam={c.naam} />
               </div>
               <div className="p-6 border-t border-gray-100">
