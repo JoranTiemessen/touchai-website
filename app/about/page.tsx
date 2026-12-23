@@ -38,15 +38,15 @@ const team = [
     name: "Joran Tiemessen",
     photo: "/joran.jpeg",
     role: "Mede-oprichter",
-    tagline: "AI-strategie & automatisering",
-    bio: "Joran leidt de klantstrategie en het ontwerp van de AI-systemen. Met een scherp oog voor bedrijfsprocessen ziet hij precies waar automatisering de meeste waarde oplevert, en bouwt het vervolgens. Hij verbindt AI aan concrete resultaten: meer tijd, minder handwerk, en systemen die 24/7 blijven draaien.",
+    tagline: "Sales & AI-strategie",
+    bio: "Joran voert het eerste gesprek en zoekt met je uit waar het werk zit dat eruit kan. Hij vertaalt je doelen naar een plan met agents, rekent uit wat het oplevert en is je aanspreekpunt van de eerste call tot alles draait.",
   },
   {
     name: "Jesper Tiemessen",
     photo: "/jesper.jpeg",
     role: "Mede-oprichter",
-    tagline: "AI-development & integratie",
-    bio: "Jesper doet de technische kant: het bouwen, trainen en uitrollen van de AI-systemen die de resultaten leveren. Van maatwerk-agents tot geautomatiseerde datapijplijnen: hij maakt complexe AI tot betrouwbare tools die ook een niet-technisch team gewoon kan gebruiken.",
+    tagline: "Forward Deployed Engineer",
+    bio: "Jesper bouwt bij de klant zelf. Als forward deployed engineer duikt hij in je processen en systemen, bouwt de agents op je eigen mail, CRM en boekhouding, en blijft tot ze draaien op je echte werk. Daarna zet hij de bewaking erop, zodat een storing bij ons binnenkomt voordat jij hem merkt.",
   },
 ];
 
