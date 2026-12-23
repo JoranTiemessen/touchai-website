@@ -17,15 +17,32 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import StickyCta from "@/components/StickyCta";
 import AgentRail from "@/components/demo/AgentRail";
+import { faqs } from "@/components/demo/faqData";
+import { pageMeta, JsonLd } from "@/lib/seo";
 
 // Homepage in het goedgekeurde ontwerp (S1, tag ontwerp-akkoord-2026-12-23).
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+export const metadata: Metadata = pageMeta({
+  title: "AI-agents voor het MKB · Touch AI Agency",
+  description:
+    "Wij halen het terugkerende werk uit je bedrijf met AI-agents, op de systemen die je al gebruikt. Eerste agent draait op dag 10. Werkt het niet binnen 30 dagen, dan krijg je je investering terug en blijven de agents staan.",
+  path: "/",
+});
+
+// FAQPage alleen hier: dit is de pagina waar de FAQ zichtbaar staat (zelfde bron als FaqDemo).
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 export default function Home() {
   return (
     <main className="relative demo-rebrand">
+      <JsonLd data={faqJsonLd} />
       <NavbarDemo />
       <HeroDemo />
       <TrustDemo />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ConsentPixel from "@/components/ConsentPixel";
+import { BASE, IS_PROD, ORG_ID, JESPER_ID, JORAN_ID } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.touchaiagency.com"),
@@ -16,24 +17,55 @@ export const metadata: Metadata = {
     siteName: "Touch AI Agency",
   },
   twitter: { card: "summary_large_image" },
+  robots: IS_PROD ? { index: true, follow: true } : { index: false, follow: false },
   other: {
     "facebook-domain-verification": "ixs06eiggfpfsjsypa3isy2v4xhp20",
   },
 };
 
+// Organization met sameAs: LinkedIn-bedrijfspagina, KvK en Wikidata komen erbij zodra Jesper ze aanlevert (S9).
 const orgJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Touch AI Agency",
-  url: "https://www.touchaiagency.com",
-  logo: "https://www.touchaiagency.com/logo.png",
-  email: "info@touchaiagency.com",
-  description:
-    "AI-agents die het terugkerende werk overnemen bij Nederlandse MKB-bedrijven, op de systemen die ze al gebruiken.",
-  areaServed: "NL",
-  founder: [
-    { "@type": "Person", name: "Joran Tiemessen" },
-    { "@type": "Person", name: "Jesper Tiemessen" },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: "Touch AI Agency",
+      url: BASE,
+      logo: `${BASE}/logo.png`,
+      email: "info@touchaiagency.com",
+      description:
+        "AI-agents die het terugkerende werk overnemen bij Nederlandse MKB-bedrijven, op de systemen die ze al gebruiken.",
+      areaServed: "NL",
+      founder: [{ "@id": JORAN_ID }, { "@id": JESPER_ID }],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${BASE}/#website`,
+      url: BASE,
+      name: "Touch AI Agency",
+      inLanguage: "nl-NL",
+      publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "Person",
+      "@id": JORAN_ID,
+      name: "Joran Tiemessen",
+      jobTitle: "Mede-oprichter",
+      image: `${BASE}/joran.jpeg`,
+      url: `${BASE}/about`,
+      worksFor: { "@id": ORG_ID },
+      sameAs: ["https://www.linkedin.com/in/joran-tiemessen-729569162"],
+    },
+    {
+      "@type": "Person",
+      "@id": JESPER_ID,
+      name: "Jesper Tiemessen",
+      jobTitle: "Mede-oprichter",
+      image: `${BASE}/jesper.jpeg`,
+      url: `${BASE}/about`,
+      worksFor: { "@id": ORG_ID },
+    },
   ],
 };
 

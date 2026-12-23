@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { posts, getPost } from "../posts";
+import { BASE, ORG_ID, SITE_NAME, breadcrumbs, JsonLd } from "@/lib/seo";
 
 const CAL_URL = "https://calendly.com/joran-touchaiagency/30min";
 
@@ -22,10 +23,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       title: post.title,
       description: post.description,
       type: "article",
+      url: `/blog/${post.slug}`,
+      siteName: SITE_NAME,
+      publishedTime: post.date,
       locale: "nl_NL",
       images: ["/opengraph-image"],
     },
-    twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: ["/opengraph-image"] },
   };
 }
 
@@ -39,8 +43,14 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { "@type": "Organization", name: "Touch AI Agency" },
-    publisher: { "@type": "Organization", name: "Touch AI Agency" },
+    dateModified: post.date,
+    inLanguage: "nl-NL",
+    url: `${BASE}/blog/${post.slug}`,
+    mainEntityOfPage: `${BASE}/blog/${post.slug}`,
+    image: `${BASE}/opengraph-image`,
+    // Auteur als Person volgt in S6 (type Post heeft nog geen auteurveld).
+    author: { "@type": "Organization", "@id": ORG_ID, name: "Touch AI Agency" },
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: "Touch AI Agency", logo: { "@type": "ImageObject", url: `${BASE}/logo.png` } },
   };
 
   return (
@@ -48,6 +58,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
       <Navbar />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={breadcrumbs([{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
 
       <article className="relative pt-36 md:pt-44 pb-24">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">

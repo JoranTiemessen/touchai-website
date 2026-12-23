@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta, breadcrumbs, JsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollBackground from "@/components/ScrollBackground";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Over ons · Touch AI Agency",
-  alternates: { canonical: "/about" },
   description:
     "Touch AI is opgericht door de broers Joran en Jesper Tiemessen. We bouwen AI-agents die het repetitieve werk overnemen bij Nederlandse MKB-bedrijven. Meetbaar, op je eigen systemen, gegarandeerd.",
-};
+  path: "/about",
+});
 
 const CAL_URL = "https://calendly.com/joran-touchaiagency/30min";
 
@@ -52,6 +53,7 @@ const team = [
 export default function AboutPage() {
   return (
     <main className="relative" style={{ isolation: "isolate" }}>
+      <JsonLd data={breadcrumbs([{ name: "Over ons", path: "/about" }])} />
       <ScrollBackground />
       <Navbar />
 

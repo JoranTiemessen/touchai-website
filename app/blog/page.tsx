@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta, breadcrumbs, JsonLd } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,16 +8,17 @@ import { getPublishedPosts } from "./posts";
 // Vernieuw elk uur zodat date-gated posts automatisch op hun publicatiedag verschijnen.
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog · Touch AI Agency",
-  alternates: { canonical: "/blog" },
   description:
     "Inzichten over AI-automatisering voor het MKB: waar de uren weglekken, hoe je werk dat elke week terugkomt uit je bedrijf haalt, en hoe je agents draaiend houdt.",
-};
+  path: "/blog",
+});
 
 export default function BlogIndex() {
   return (
     <main className="relative bg-white">
+      <JsonLd data={breadcrumbs([{ name: "Blog", path: "/blog" }])} />
       <Navbar />
 
       <section className="relative pt-40 pb-14 md:pt-48 md:pb-16 overflow-hidden">

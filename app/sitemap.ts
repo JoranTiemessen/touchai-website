@@ -1,21 +1,29 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "./blog/posts";
+import { BASE } from "@/lib/seo";
 
 // Vernieuw elk uur zodat nieuw gepubliceerde posts vanzelf in de sitemap komen.
 export const revalidate = 3600;
 
-const BASE = "https://www.touchaiagency.com";
-// Vaste datum van de laatste inhoudelijke wijziging; werk dit bij als de pagina's veranderen.
-const SITE_UPDATED = new Date("2026-10-13");
+// Datum van de laatste inhoudelijke wijziging per pagina; bijwerken als de tekst verandert.
+const UPDATED: Record<string, string> = {
+  "": "2026-12-23", // homepage in het nieuwe ontwerp
+  "/about": "2026-10-13",
+  "/privacy": "2026-10-13",
+  "/terms": "2026-10-13",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getPublishedPosts();
+  const blogUpdated = posts.length ? posts[0].date : "2026-10-13";
+
   const staticRoutes: MetadataRoute.Sitemap = ["", "/about", "/blog", "/privacy", "/terms"].map((path) => ({
     url: `${BASE}${path}`,
-    lastModified: SITE_UPDATED,
+    lastModified: new Date(path === "/blog" ? blogUpdated : UPDATED[path]),
     priority: path === "" ? 1 : 0.7,
   }));
 
-  const postRoutes: MetadataRoute.Sitemap = getPublishedPosts().map((p) => ({
+  const postRoutes: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${BASE}/blog/${p.slug}`,
     lastModified: new Date(p.date),
     priority: 0.6,

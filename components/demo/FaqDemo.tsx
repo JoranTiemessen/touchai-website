@@ -2,25 +2,12 @@
 
 import { useState } from "react";
 import WijsNaar from "./WijsNaar";
+import { faqs } from "./faqData";
 
 const CAL_URL = "https://calendly.com/joran-touchaiagency/30min";
 
 // Demo-tekst: valt onder het tekstakkoord van Jesper (S2). Geen nieuwe cijfers, alleen wat al op de site staat.
-const faqs = [
-  { q: "Werkt het met mijn bestaande systemen?", a: "Ja. De agents werken in de tools die je nu al gebruikt: je mail (Gmail of Outlook), WhatsApp, je CRM, je planning en je boekhoudpakket. Er komt geen nieuw systeem bij dat je team moet leren. Heeft een pakket geen koppeling, dan hoor je dat in het eerste gesprek en niet halverwege." },
-  { q: "Hoe verloopt een traject?", a: "Eerst het gesprek. Binnen vijf werkdagen krijg je je procesoverzicht: je keten van aanvraag tot betaling, met de plekken waar het nu met de hand gaat. Op dag 10 draait je eerste agent op je eigen werk, binnen dertig dagen de rest. Daarna bewaken en verbeteren wij ze." },
-  { q: "Ik heb hier geen tijd voor.", a: "Je bent ongeveer één call kwijt. Daarin lopen we je werk door en zet jij de toegang voor ons klaar. Daarna halen we de voorbeelden zelf uit je systemen en bouwen, testen en koppelen wij alles. Je kijkt alleen mee op de momenten dat er iets te beslissen valt." },
-  { q: "Doet de agent alles zelf, of kijkt er iemand mee?", a: "Dat spreken we per stap af. Routinewerk handelt de agent zelf af. Waar een fout geld of een klant kan kosten, zet hij het klaar en keurt iemand van jullie het goed. Jij bepaalt waar die grens ligt, en je kunt hem later verschuiven." },
-  { q: "Onze data is een rommel.", a: "Dat is bijna altijd zo. We werken met twintig echte voorbeelden uit je eigen praktijk, met alle uitzonderingen erin. Daar leert de agent van wat jouw mensen nu met de hand oplossen. Opruimen vooraf hoeft niet: dit is geen dataproject." },
-  { q: "We hebben al eens iets met AI geprobeerd en het viel stil.", a: "Dat horen we vaak. Iets bouwen kan tegenwoordig bijna iedereen; het gaat mis als daarna niemand kijkt of het nog draait. Wij bewaken elke agent. Komt er niets meer doorheen of loopt er iets vast, dan krijgen wij een melding en lossen we het op. Daar is de maandprijs voor." },
-  { q: "Is mijn data veilig?", a: "Ja. De agents draaien in je eigen accounts en we werken volgens de AVG, met een verwerkersovereenkomst. We zien alleen wat nodig is voor het werk dat de agent overneemt." },
-  { q: "Wat als het niet werkt?", a: "Werken betekent bij ons: minstens 80% van het werk loopt er in de laatste twee weken echt doorheen. Lukt dat niet, dan kies jij: je investering terug, of wij werken kosteloos door tot het wel draait, met een grens van vijftien dagen. In beide gevallen blijven de agents staan, met documentatie en overdracht." },
-  { q: "Straks zijn mijn mensen hun werk kwijt.", a: "Nee. Het gaat er juist om dat je mensen leren werken met AI. De agents nemen het werk over waar niemand voor is aangenomen: overtypen, doorsturen, nalopen. Je mensen sturen de agents aan, keuren af en goed, en houden tijd over voor klanten, kwaliteit en het werk dat geld oplevert. We leren ze hoe dat werkt, zodat ze er zelf beter van worden." },
-  { q: "Geven jullie ook cursussen op locatie?", a: "Ja. We komen bij je op kantoor en leren je team werken met AI, met hun eigen werk als oefenmateriaal. Dat kan los, of als onderdeel van een traject, zodat je mensen weten wat de agents doen en hoe ze ermee samenwerken." },
-  { q: "Wat kost het?", a: "Dat hangt af van hoeveel processen eruit kunnen, en dat weten we pas na het gesprek. Je hoort het bedrag in datzelfde gesprek, niet in een offerte drie dagen later. Het bouwen betaal je in twee helften: de eerste bij de start, de tweede als de laatste agent draait. Daarna betaal je een maandprijs voor bewaking en onderhoud." },
-  { q: "Voor welke bedrijven is dit?", a: "Nederlandse MKB-bedrijven van 10 tot 100 man waar elke week hetzelfde werk terugkomt: aanvragen, offertes, planning, facturen, opvolging. Zijn er minder dan vier van dat soort processen, dan zeggen we dat in het gesprek gewoon tegen je." },
-  { q: "Wie zijn jullie?", a: "Touch AI is van Jesper en Joran Tiemessen. We bouwen de agents zelf, en je spreekt ons ook zelf: van het eerste gesprek tot de bewaking erna." },
-];
+
 
 export default function FaqDemo() {
   const [open, setOpen] = useState<number | null>(0);
