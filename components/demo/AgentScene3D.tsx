@@ -88,7 +88,7 @@ export default function AgentScene3D({ className = "" }: { className?: string })
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
-    const basisCam = new THREE.Vector3(10, 9.2, 12.4);
+    const basisCam = new THREE.Vector3(11.3, 10.2, 13.8);
     camera.position.copy(basisCam);
     camera.lookAt(0, 0, 0);
 
@@ -188,7 +188,7 @@ export default function AgentScene3D({ className = "" }: { className?: string })
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       camera.aspect = w / h;
-      camera.fov = w < 560 ? 36 : 27;
+      camera.fov = w < 560 ? 30 : 33;
       camera.updateProjectionMatrix();
     };
     zetMaat();
@@ -220,7 +220,7 @@ export default function AgentScene3D({ className = "" }: { className?: string })
       // camera volgt de muis zacht
       camera.position.x += (basisCam.x + muis.x * 1.2 - camera.position.x) * 0.04;
       camera.position.y += (basisCam.y - muis.y * 0.8 - camera.position.y) * 0.04;
-      camera.lookAt(0.9, -0.5, 0);
+      camera.lookAt(0.2, -1.3, 0);
 
       // agents lopen de route
       for (const a of agents) {
