@@ -45,7 +45,7 @@ export default function Diensten() {
           ))}
         </ul>
       </div>
-      <div ref={ref} className="hidden md:block relative" style={{ height: `${diensten.length * 28 + 75}vh` }}>
+      <div ref={ref} className="hidden md:block relative md:-mt-[22vh] md:-mb-[14vh]" style={{ height: `${diensten.length * 28 + 75}vh` }}>
       <div className="sticky top-24 md:top-28 h-[calc(100dvh-6rem)] md:h-[calc(100dvh-7rem)] flex flex-col justify-center overflow-hidden">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="label-mono mb-5 text-center" style={{ color: "#3474A0" }}>Wat we bouwen</div>

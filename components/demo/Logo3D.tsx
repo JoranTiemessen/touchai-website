@@ -66,16 +66,30 @@ export default function Logo3D({ slug, naam, kleur = "#4A8EBB" }: { slug: string
         if (!svg) return alsTekst();
         const data = new SVGLoader().parse(svg);
         const svgGroep = new THREE.Group();
+        // Diepte en afronding naar verhouding van het logo, zodat fijne tekst (taglines) niet dichtloopt.
+        const vormen: { vorm: THREE.Shape; c: THREE.Color }[] = [];
+        let minX = Infinity, maxX = -Infinity;
         for (const pad of data.paths) {
           const vulling = (pad.userData?.style?.fill as string) || kleur;
           if (vulling === "none") continue;
           const c = new THREE.Color(vulling);
+          // Heel donkere kleuren worden onder het licht bijna zwart: iets optillen, tint blijft gelijk.
+          const hsl = { h: 0, s: 0, l: 0 };
+          c.getHSL(hsl);
+          if (hsl.l < 0.16) c.setHSL(hsl.h, hsl.s, 0.16);
+          for (const vorm of SVGLoader.createShapes(pad)) {
+            for (const pt of vorm.getPoints()) { minX = Math.min(minX, pt.x); maxX = Math.max(maxX, pt.x); }
+            vormen.push({ vorm, c });
+          }
+        }
+        const breedte = Math.max(1, maxX - minX);
+        for (const { vorm, c } of vormen) {
           const mVoor = new THREE.MeshStandardMaterial({ color: c, roughness: 0.32, metalness: 0.2 });
           const mZij = new THREE.MeshStandardMaterial({ color: c.clone().multiplyScalar(0.6), roughness: 0.45, metalness: 0.15 });
-          for (const vorm of SVGLoader.createShapes(pad)) {
-            const g = new THREE.ExtrudeGeometry(vorm, { depth: 10, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 0.6, bevelSegments: 3, curveSegments: 10 });
-            svgGroep.add(new THREE.Mesh(g, [mVoor, mZij]));
-          }
+          const g = new THREE.ExtrudeGeometry(vorm, {
+            depth: breedte * 0.014, bevelEnabled: true, bevelThickness: breedte * 0.0015, bevelSize: breedte * 0.0006, bevelSegments: 3, curveSegments: 12,
+          });
+          svgGroep.add(new THREE.Mesh(g, [mVoor, mZij]));
         }
         svgGroep.scale.y = -1; // SVG-y loopt omlaag
         const box = new THREE.Box3().setFromObject(svgGroep);
