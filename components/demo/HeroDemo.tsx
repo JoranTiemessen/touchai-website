@@ -40,7 +40,7 @@ export default function HeroDemo() {
           <div className="lg:col-span-6 relative z-10">
             {/* label met hoekmarkeringen */}
             <div className="brackets label-mono inline-block mb-8" style={{ color: "#3474A0" }}>
-              AI-agents voor het MKB
+              Jouw AI-partner voor het MKB
             </div>
 
             <h1
