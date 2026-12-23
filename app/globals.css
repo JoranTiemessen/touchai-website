@@ -269,7 +269,7 @@ p { text-wrap: pretty; }
   z-index: 45;
   pointer-events: none;
 }
-@media (max-width: 767px) { .agent-rail { bottom: 86px; left: 14px; right: 14px; } }
+@media (max-width: 767px) { .agent-rail { display: none; } }
 .agent-rail-lijn {
   position: absolute; left: 0; right: 0; bottom: 0;
   height: 2px; border-radius: 2px;
@@ -310,4 +310,43 @@ p { text-wrap: pretty; }
 @keyframes lampje { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
   .agent-figuur *, .agent-ballon { animation: none !important; }
+}
+
+/* ---------- Demo hero: kop woord voor woord, 3D-scène, labels ---------- */
+.kop-woord { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px);
+  animation: kopIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
+@keyframes kopIn { to { opacity: 1; transform: none; filter: none; } }
+.kop-woord.kop-glans { background: linear-gradient(100deg, #6EADD4 0%, #6EADD4 40%, #D6ECF8 50%, #6EADD4 60%, #4A8EBB 100%);
+  background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation-name: kopIn, glans; animation-duration: 0.9s, 6s; animation-timing-function: cubic-bezier(0.16,1,0.3,1), ease-in-out;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, infinite; }
+@keyframes glans { 0% { background-position: 100% 0; } 35%, 100% { background-position: -50% 0; } }
+.tekst-in { animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.7s both; }
+.scene-in { animation: sceneIn 1.4s cubic-bezier(0.16,1,0.3,1) 0.5s both; }
+@keyframes sceneIn { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.agent-scene canvas { display: block; }
+.agent-scene-label {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 7px; border-radius: 6px;
+  background: rgba(255,255,255,0.85); color: #8A94A6; border: 1px solid rgba(11,18,32,0.06);
+  transition: color 0.4s, border-color 0.4s, background 0.4s;
+}
+.agent-scene-label[data-staat="hand"] { color: #C2413F; border-color: rgba(194,65,63,0.25); }
+.agent-scene-label[data-staat="agent"] { color: #2A5E83; border-color: rgba(74,142,187,0.35); background: rgba(240,248,253,0.95); }
+@media (max-width: 640px) { .agent-scene-label { font-size: 9px; padding: 2px 5px; } }
+
+/* ---------- Drie agents boven het slotblok ---------- */
+.agent-trio { position: absolute; bottom: 8px; left: 50%; display: flex; align-items: flex-end; gap: 18px; transform: translateX(-50%); }
+.agent-trio-lid { transform: translateX(-60vw); transition: transform 1.6s cubic-bezier(0.22,1,0.36,1); }
+.agent-trio.is-binnen .agent-trio-lid { transform: none; }
+.agent-trio-ballon { position: absolute; bottom: 86px; left: 50%; transform: translate(-50%, 6px); opacity: 0;
+  padding: 7px 12px; border-radius: 12px; background: #0B1220; color: #E2ECF6; font-size: 13px; white-space: nowrap;
+  transition: opacity 0.4s, transform 0.4s; }
+.agent-trio-ballon.is-zichtbaar { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .kop-woord, .tekst-in, .scene-in { animation: none; opacity: 1; transform: none; filter: none; }
+  .kop-woord.kop-glans { animation: none; opacity: 1; }
+  .agent-trio-lid { transition: none; }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+import HeroDemo from "@/components/demo/HeroDemo";
+import AgentTrio from "@/components/demo/AgentTrio";
 import TrustSection from "@/components/TrustSection";
 import KetenAgent from "@/components/demo/KetenAgent";
 import Systemen from "@/components/Systemen";
@@ -25,7 +26,7 @@ export default function Demo() {
   return (
     <main className="relative demo-rebrand">
       <Navbar />
-      <Hero />
+      <HeroDemo />
       <TrustSection />
       <Reveal><KetenAgent /></Reveal>
       <Reveal><Systemen /></Reveal>
@@ -36,6 +37,7 @@ export default function Demo() {
       <Reveal><Pricing /></Reveal>
       <Reveal><Faq /></Reveal>
       <Reveal><Advisors /></Reveal>
+      <AgentTrio />
       <Reveal><FinalCTA /></Reveal>
       <Footer />
       <StickyCta />
