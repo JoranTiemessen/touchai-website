@@ -4,12 +4,14 @@ export default function AgentFiguur({
   links = false,
   draagt = false,
   koffie = false,
+  wijst = false,
   maat = 44,
 }: {
   lopen?: boolean;
   links?: boolean;
   draagt?: boolean;
   koffie?: boolean;
+  wijst?: boolean;
   maat?: number;
 }) {
   return (
@@ -40,6 +42,13 @@ export default function AgentFiguur({
             <line x1="30" y1="32" x2="37" y2="32" stroke="#9FCAE3" strokeWidth="1.4" />
             <line x1="30" y1="35.5" x2="37" y2="35.5" stroke="#9FCAE3" strokeWidth="1.4" />
             <line x1="30" y1="39" x2="34" y2="39" stroke="#9FCAE3" strokeWidth="1.4" />
+          </g>
+        )}
+        {wijst && (
+          <g className="agent-wijs">
+            <rect x="29" y="32.5" width="13" height="4.2" rx="2.1" fill="#2A5E83" />
+            <circle cx="42.5" cy="34.6" r="3.1" fill="#4A8EBB" />
+            <rect x="43" y="33.4" width="5.5" height="2.4" rx="1.2" fill="#4A8EBB" />
           </g>
         )}
         {koffie && (

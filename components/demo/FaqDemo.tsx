@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AgentFiguur from "./AgentFiguur";
+import WijsNaar from "./WijsNaar";
 
 const CAL_URL = "https://calendly.com/joran-touchaiagency/30min";
 
@@ -36,14 +36,13 @@ export default function FaqDemo() {
           <p className="text-lg text-gray-500 leading-[1.7] mb-8">
             Staat je vraag er niet bij? Stel hem in het gesprek. Dertig minuten, en je weet waar je staat.
           </p>
-          <div className="flex items-end gap-4">
+          <WijsNaar kant="rechts">
             <a href={CAL_URL} target="_blank" rel="noopener noreferrer"
               className="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-brand-400 text-white font-semibold text-[15px] hover:bg-brand-500 transition-colors duration-150"
               style={{ boxShadow: "0 8px 24px -10px rgba(42,94,131,0.75)" }}>
               Plan het gesprek
             </a>
-            <div className="hidden sm:block" aria-hidden="true"><AgentFiguur maat={46} koffie /></div>
-          </div>
+          </WijsNaar>
         </div>
 
         <div className="space-y-3">

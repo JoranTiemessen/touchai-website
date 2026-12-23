@@ -29,7 +29,7 @@ export default function HeroDemo() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
-          <div className="lg:col-span-6 relative z-10">
+          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 relative z-10">
             {/* label met hoekmarkeringen */}
             <div className="brackets label-mono inline-block mb-8" style={{ color: "#3474A0" }}>
               Jouw AI-partner voor het MKB
@@ -61,25 +61,26 @@ export default function HeroDemo() {
                 en blijven de agents staan.
               </p>
 
-              <div className="mt-20">
-                <RekenAgent />
-              </div>
-
-              <a href="#ai-team" className="inline-block mt-4 text-[15px] font-medium text-gray-500 hover:text-brand-500 link-underline transition-colors duration-200">
-                Of kijk eerst waar het werk zit →
-              </a>
             </div>
           </div>
 
           {/* de 3D-scène: agents nemen het werk over */}
-          <div className="lg:col-span-6 scene-in lg:sticky lg:top-24">
-            <div className="relative h-[360px] sm:h-[460px] lg:h-[640px] -mx-6 lg:mr-0 lg:ml-0">
+          <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 self-start scene-in lg:sticky lg:top-24 -mt-6 lg:mt-0">
+            <div className="relative h-[330px] sm:h-[440px] lg:h-[640px] -mx-6 lg:mr-0 lg:ml-0">
               <AgentBrein3D className="h-full w-full" />
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-gray-500 lg:-mt-4">
               <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: "#C2413F" }} />Met de hand</span>
               <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: "#4A8EBB" }} />Overgenomen door een agent</span>
             </div>
+          </div>
+
+          {/* rekenagent: op mobiel onder het brein, op desktop onder de tekst */}
+          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 relative z-10 mt-16 lg:mt-14 max-w-[560px] tekst-in">
+            <RekenAgent />
+            <a href="#ai-team" className="inline-block mt-4 text-[15px] font-medium text-gray-500 hover:text-brand-500 link-underline transition-colors duration-200">
+              Of kijk eerst waar het werk zit →
+            </a>
           </div>
         </div>
 

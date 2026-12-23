@@ -32,7 +32,20 @@ export default function Diensten() {
   }, []);
 
   return (
-    <section id="diensten" ref={ref} className="relative" style={{ height: `${diensten.length * 28 + 75}vh` }}>
+    <section id="diensten" className="relative">
+      {/* mobiel: een rustige lijst, geen scroll-truc */}
+      <div className="md:hidden px-5 pt-16 pb-2">
+        <div className="label-mono mb-6" style={{ color: "#3474A0" }}>Wat we bouwen</div>
+        <ul>
+          {diensten.map((d) => (
+            <li key={d.t} className="py-5 border-t border-gray-200/80">
+              <h3 className="text-[26px] font-bold tracking-[-0.03em] leading-[1.15] text-gray-900" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{d.t}</h3>
+              <p className="mt-2 text-[15.5px] text-gray-500 leading-[1.6]">{d.s}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div ref={ref} className="hidden md:block relative" style={{ height: `${diensten.length * 28 + 75}vh` }}>
       <div className="sticky top-24 md:top-28 h-[calc(100dvh-6rem)] md:h-[calc(100dvh-7rem)] flex flex-col justify-center overflow-hidden">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="label-mono mb-5 text-center" style={{ color: "#3474A0" }}>Wat we bouwen</div>
@@ -62,6 +75,7 @@ export default function Diensten() {
         <div className="hidden md:block absolute right-[6%] transition-[top] duration-700 ease-out" style={{ top: `${12 + actief * 13}%` }} aria-hidden="true">
           <AgentFiguur maat={48} draagt koffie />
         </div>
+      </div>
       </div>
     </section>
   );

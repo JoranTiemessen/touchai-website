@@ -12,7 +12,7 @@ import Pricing from "@/components/Pricing";
 import FaqDemo from "@/components/demo/FaqDemo";
 import BlogDemo from "@/components/demo/BlogDemo";
 import Advisors from "@/components/Advisors";
-import FinalCTA from "@/components/FinalCTA";
+import FinalCtaDemo from "@/components/demo/FinalCtaDemo";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import StickyCta from "@/components/StickyCta";
@@ -38,7 +38,7 @@ export default function Demo() {
       <Reveal><Advisors /></Reveal>
       <Reveal><BlogDemo /></Reveal>
       <AgentTrio />
-      <Reveal><FinalCTA /></Reveal>
+      <Reveal><FinalCtaDemo /></Reveal>
       <Footer />
       <StickyCta />
       <AgentRail />
