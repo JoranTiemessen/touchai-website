@@ -402,3 +402,35 @@ p { text-wrap: pretty; }
 }
 .demo-rebrand .wijs-ballon.is-onder { bottom: auto; top: calc(100% + 14px); transform: translateY(-4px); }
 .demo-rebrand .wijs-ballon.is-onder.is-aan { transform: none; }
+
+/* ---------- Case-animaties (S4) ---------- */
+.case-visual .cv-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; fill: #8A94A6; }
+.case-visual.is-klein .cv-label { font-size: 13px; }
+.case-visual * { animation-play-state: paused; }
+.case-visual.is-aan * { animation-play-state: running; }
+.cv-lamp { animation: cv-lamp 2.4s ease-in-out infinite; }
+@keyframes cv-lamp { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+.cv-dot { animation: cv-dot 3s ease-in-out infinite; }
+@keyframes cv-dot { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+.cv-stroom { animation: cv-stroom 1.6s linear infinite; }
+@keyframes cv-stroom { to { stroke-dashoffset: -16 } }
+.cv-puls { offset-rotate: 0deg; animation: cv-puls 2.5s ease-in-out infinite; }
+@keyframes cv-puls { 0% { offset-distance: 0%; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+.cv-vink { transform-box: fill-box; transform-origin: center; animation: cv-vink 5.4s ease-out infinite; }
+@keyframes cv-vink { 0%, 8% { opacity: 0; transform: scale(.4) } 14% { opacity: 1; transform: scale(1.15) } 18%, 88% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1) } }
+.cv-kaart { animation: cv-kaart 5.4s cubic-bezier(.6,.05,.3,1) infinite; }
+@keyframes cv-kaart { 0% { transform: translateX(40px); opacity: 0 } 6% { opacity: 1 } 80% { transform: translateX(410px); opacity: 1 } 90%,100% { transform: translateX(440px); opacity: 0 } }
+.cv-eind { animation: cv-eind 5.4s ease-out infinite; }
+@keyframes cv-eind { 0%, 74% { opacity: 0 } 80%, 94% { opacity: 1 } 100% { opacity: 0 } }
+.cv-bandloop { animation: cv-band 1s linear infinite; }
+@keyframes cv-band { to { transform: translateX(20px) } }
+.cv-werkbon { animation: cv-werkbon 5.4s cubic-bezier(.34,1.4,.64,1) infinite; }
+@keyframes cv-werkbon { 0% { transform: translate(-120px, 0); opacity: 0 } 6% { opacity: 1 } 22%, 92% { transform: none; opacity: 1 } 100% { transform: none; opacity: 0 } }
+.cv-stempel { animation: cv-stempel 5.4s ease-out infinite; }
+@keyframes cv-stempel { 0%, 72% { opacity: 0 } 78% { opacity: 1 } 94% { opacity: 1 } 100% { opacity: 0 } }
+.cv-stempel { transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce) {
+  .case-visual * { animation: none !important; }
+  .cv-vink, .cv-stempel, .cv-eind { opacity: 1; }
+  .cv-kaart { transform: translateX(410px); }
+}

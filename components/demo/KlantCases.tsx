@@ -1,15 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { zichtbareCases } from "@/lib/cases";
 
 const Logo3D = dynamic(() => import("./Logo3D"), { ssr: false, loading: () => <div className="h-full w-full" /> });
 
-// Plaatshouders: de casetekst komt pas na akkoord van Jesper (S4); logo's als SVG in public/logos/<slug>.svg.
-const cases = [
-  { slug: "methaplanet", naam: "MethaPlanet", sector: "Groen gas en biomethaan" },
-  { slug: "leasetoppers", naam: "LeaseToppers", sector: "Zakelijke autolease" },
-  { slug: "jt-schoonmaak", naam: "JT Schoonmaak", sector: "Schoonmaak" }, // tijdelijk in plaats van Nextwork (Jesper 23-12)
-];
+const cases = zichtbareCases();
 
 export default function KlantCases() {
   return (
@@ -27,7 +24,7 @@ export default function KlantCases() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cases.map((c) => (
-            <article key={c.slug} data-case className="case-kaart group rounded-2xl bg-white overflow-hidden">
+            <Link key={c.slug} href={`/cases/${c.slug}`} data-case className="case-kaart group block rounded-2xl bg-white overflow-hidden">
               <div className="relative h-[200px] case-podium">
                 <Logo3D slug={c.slug} naam={c.naam} />
               </div>
@@ -36,12 +33,8 @@ export default function KlantCases() {
                 <h3 className="text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-4" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
                   {c.naam}
                 </h3>
-                {/* plaatshouder voor de casetekst */}
-                <div className="space-y-2.5 mb-6" aria-label="Casetekst volgt">
-                  <div className="h-2.5 rounded-full bg-gray-100 w-full" />
-                  <div className="h-2.5 rounded-full bg-gray-100 w-[88%]" />
-                  <div className="h-2.5 rounded-full bg-gray-100 w-[64%]" />
-                </div>
+                <p className="text-[15px] text-gray-500 leading-[1.7] mb-4">{c.kaart}</p>
+                <p className="text-[13px] text-gray-400 mb-6">Met {c.contact.naam} · {c.website.replace(/^https?:\/\/(www\.)?/, "")}</p>
                 <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-brand-500">
                   Lees de case
                   <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none">
@@ -49,7 +42,7 @@ export default function KlantCases() {
                   </svg>
                 </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 

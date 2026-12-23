@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "./blog/posts";
 import { BASE } from "@/lib/seo";
+import { zichtbareCases } from "@/lib/cases";
 
 // Vernieuw elk uur zodat nieuw gepubliceerde posts vanzelf in de sitemap komen.
 export const revalidate = 3600;
@@ -29,5 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...postRoutes];
+  const caseRoutes: MetadataRoute.Sitemap = zichtbareCases().map((c) => ({
+    url: `${BASE}/cases/${c.slug}`,
+    lastModified: new Date("2026-12-23"),
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...caseRoutes, ...postRoutes];
 }
