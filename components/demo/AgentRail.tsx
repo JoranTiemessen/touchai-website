@@ -7,6 +7,7 @@ import AgentFiguur from "./AgentFiguur";
 const zinnen: { id: string; tekst: string }[] = [
   { id: "top", tekst: "Scroll mee, dan laat ik zien wat ik overneem." },
   { id: "ai-team", tekst: "Hier zit het werk. De rode stippen pak ik op." },
+  { id: "diensten", tekst: "Dit is wat we bouwen. Ik ben er één van." },
   { id: "cases", tekst: "Dit zijn klanten van ons. Vraag het ze gerust." },
   { id: "aanpak", tekst: "Op dag 10 draai ik op jouw eigen werk." },
   { id: "garantie", tekst: "Werk ik niet binnen 30 dagen, dan krijg je je geld terug." },

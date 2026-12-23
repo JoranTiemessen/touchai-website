@@ -5,6 +5,7 @@ import AgentTrio from "@/components/demo/AgentTrio";
 import TrustDemo from "@/components/demo/TrustDemo";
 import KetenAgent from "@/components/demo/KetenAgent";
 import KlantCases from "@/components/demo/KlantCases";
+import Diensten from "@/components/demo/Diensten";
 import HowItWorks from "@/components/HowItWorks";
 import ResultsDemo from "@/components/demo/ResultsDemo";
 import Pricing from "@/components/Pricing";
@@ -28,6 +29,7 @@ export default function Demo() {
       <HeroDemo />
       <TrustDemo />
       <Reveal><KetenAgent /></Reveal>
+      <Diensten />
       <Reveal><KlantCases /></Reveal>
       <Reveal><HowItWorks /></Reveal>
       <Reveal><ResultsDemo /></Reveal>

@@ -1,0 +1,68 @@
+"use client";
+
+// Diensten als grote woorden die oplichten terwijl je scrolt (demo).
+import { useEffect, useRef, useState } from "react";
+import AgentFiguur from "./AgentFiguur";
+
+const diensten = [
+  { t: "AI Sales Infrastructuur", s: "Elke lead krijgt meteen antwoord, offertes staan klaar en opvolging gebeurt vanzelf. Niemand valt meer tussen wal en schip." },
+  { t: "Operationele AI-agents", s: "Agents die het terugkerende werk overnemen: aanvragen, planning, facturen, opvolging. In de systemen die je al hebt." },
+  { t: "Custom AI Engineering", s: "Past het niet in een standaardpakket, dan bouwen we het op maat, op jullie eigen gegevens en koppelingen." },
+  { t: "AI-native operatie", s: "We richten je processen zo in dat mensen en agents samen het werk doen. Jij houdt de regie, de agents doen het tikwerk." },
+  { t: "Team Enablement", s: "Cursussen op locatie: je mensen leren werken met AI, met hun eigen werk als oefenmateriaal." },
+  { t: "Data- & Intelligence-laag", s: "De basis onder alles: je gegevens netjes gekoppeld, zodat elke agent weet wat er speelt en jij ziet wat er gebeurt." },
+];
+
+export default function Diensten() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [actief, setActief] = useState(0);
+
+  useEffect(() => {
+    const opScroll = () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const totaal = r.height - window.innerHeight;
+      const k = Math.min(0.999, Math.max(0, -r.top / Math.max(1, totaal)));
+      setActief(Math.floor(k * diensten.length));
+    };
+    window.addEventListener("scroll", opScroll, { passive: true });
+    opScroll();
+    return () => window.removeEventListener("scroll", opScroll);
+  }, []);
+
+  return (
+    <section id="diensten" ref={ref} className="relative" style={{ height: `${diensten.length * 55 + 45}vh` }}>
+      <div className="sticky top-0 h-[100dvh] flex flex-col justify-center overflow-hidden">
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+          <div className="label-mono mb-8 text-center" style={{ color: "#3474A0" }}>Wat we bouwen</div>
+          <ul className="text-center">
+            {diensten.map((d, i) => {
+              const aan = i === actief;
+              return (
+                <li key={d.t} className="relative">
+                  <div
+                    className={`dienst-woord inline-block font-bold tracking-[-0.035em] leading-[1.12] transition-all duration-500 ${aan ? "is-aan" : ""}`}
+                    style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: aan ? "clamp(2.2rem, 6vw, 5.2rem)" : "clamp(1.5rem, 3.4vw, 2.9rem)" }}
+                  >
+                    {aan && <span className="dienst-hoek" aria-hidden="true" />}
+                    {d.t}
+                  </div>
+                  <div className="grid transition-[grid-template-rows] duration-500 ease-out" style={{ gridTemplateRows: aan ? "1fr" : "0fr" }}>
+                    <div className="overflow-hidden">
+                      <p className="max-w-xl mx-auto text-[16px] md:text-[17px] text-gray-500 leading-[1.6] pt-2 pb-4">{d.s}</p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        {/* een agent die meeloopt naar de actieve dienst */}
+        <div className="hidden md:block absolute right-[6%] transition-[top] duration-700 ease-out" style={{ top: `${22 + actief * 10}%` }} aria-hidden="true">
+          <AgentFiguur maat={48} draagt />
+        </div>
+      </div>
+    </section>
+  );
+}
