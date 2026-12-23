@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import HeroDemo from "@/components/demo/HeroDemo";
 import AgentTrio from "@/components/demo/AgentTrio";
-import TrustSection from "@/components/TrustSection";
+import TrustDemo from "@/components/demo/TrustDemo";
 import KetenAgent from "@/components/demo/KetenAgent";
 import KlantCases from "@/components/demo/KlantCases";
 import HowItWorks from "@/components/HowItWorks";
-import Results from "@/components/Results";
+import ResultsDemo from "@/components/demo/ResultsDemo";
 import Pricing from "@/components/Pricing";
-import Faq from "@/components/Faq";
+import FaqDemo from "@/components/demo/FaqDemo";
+import BlogDemo from "@/components/demo/BlogDemo";
 import Advisors from "@/components/Advisors";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
@@ -25,14 +26,15 @@ export default function Demo() {
     <main className="relative demo-rebrand">
       <Navbar />
       <HeroDemo />
-      <TrustSection />
+      <TrustDemo />
       <Reveal><KetenAgent /></Reveal>
       <Reveal><KlantCases /></Reveal>
       <Reveal><HowItWorks /></Reveal>
-      <Reveal><Results /></Reveal>
+      <Reveal><ResultsDemo /></Reveal>
       <Reveal><Pricing /></Reveal>
-      <Reveal><Faq /></Reveal>
+      <Reveal><FaqDemo /></Reveal>
       <Reveal><Advisors /></Reveal>
+      <Reveal><BlogDemo /></Reveal>
       <AgentTrio />
       <Reveal><FinalCTA /></Reveal>
       <Footer />
