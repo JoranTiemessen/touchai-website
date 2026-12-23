@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import RekenAgent from "./RekenAgent";
+import AgentStoet from "./AgentStoet";
 
 // 3D laadt pas in de browser, na de tekst
 const AgentBrein3D = dynamic(() => import("./AgentBrein3D"), { ssr: false, loading: () => <div className="h-full w-full" /> });
@@ -69,10 +70,7 @@ export default function HeroDemo() {
             <div className="relative h-[330px] sm:h-[440px] lg:h-[640px] -mx-6 lg:mr-0 lg:ml-0">
               <AgentBrein3D className="h-full w-full" />
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-gray-500 lg:-mt-4">
-              <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: "#C2413F" }} />Met de hand</span>
-              <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: "#4A8EBB" }} />Overgenomen door een agent</span>
-            </div>
+            <div className="-mt-2 lg:-mt-24"><AgentStoet /></div>
           </div>
 
           {/* rekenagent: op mobiel onder het brein, op desktop onder de tekst */}

@@ -249,10 +249,52 @@ export default function AgentBrein3D({ className = "" }: { className?: string })
     wereld.add(ring);
 
     type Taak = { mesh: THREE.Mesh; hoek: number; staat: "rood" | "bezig" | "vlucht" | "weg"; t: number; wacht: number; vonk: THREE.Mesh };
-    const taakGeo = new RoundedBoxGeometry(0.26, 0.26, 0.26, 3, 0.06);
+    // Het werk als stukjes van een bedrijf: mail, factuur, agenda, chat en betaling.
+    const wit = mat(new THREE.Color("#FFFFFF"), 0.25);
+    const streep = (b: number, h: number, x: number, y: number, rz = 0) => {
+      const d = new THREE.Mesh(new RoundedBoxGeometry(b, h, 0.02, 1, Math.min(b, h) / 2.2), wit);
+      d.position.set(x, y, 0.032);
+      d.rotation.z = rz;
+      return d;
+    };
+    const maakIcoon = (i: number, mt: THREE.MeshStandardMaterial) => {
+      let m: THREE.Mesh;
+      if (i === 0) { // mail
+        m = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.25, 0.05, 2, 0.03), mt);
+        m.add(streep(0.21, 0.025, -0.085, 0.045, -0.55), streep(0.21, 0.025, 0.085, 0.045, 0.55));
+      } else if (i === 1) { // factuur
+        m = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.34, 0.05, 2, 0.03), mt);
+        m.add(streep(0.15, 0.025, -0.02, 0.09), streep(0.15, 0.025, -0.02, 0.03), streep(0.1, 0.025, -0.045, -0.03), streep(0.08, 0.035, 0.05, -0.1));
+      } else if (i === 2) { // agenda
+        m = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.3, 0.05, 2, 0.03), mt);
+        m.add(streep(0.28, 0.06, 0, 0.1));
+        for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) m.add(streep(0.045, 0.045, -0.08 + k * 0.08, -0.0 - r * 0.075));
+      } else if (i === 3) { // chat
+        m = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.24, 0.05, 3, 0.08), mt);
+        const staart = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.1, 3), mt);
+        staart.position.set(-0.09, -0.14, 0);
+        staart.rotation.z = Math.PI;
+        m.add(staart);
+        for (let k = 0; k < 3; k++) m.add(streep(0.045, 0.045, -0.07 + k * 0.07, 0));
+      } else { // betaling
+        m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 32), mt);
+        m.rotation.x = Math.PI / 2;
+        const binnen = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 32), wit);
+        binnen.position.y = 0.03;
+        binnen.rotation.x = Math.PI / 2;
+        m.add(binnen);
+        const icoon = new THREE.Group();
+        icoon.add(m);
+        return { m, wrap: icoon };
+      }
+      return { m, wrap: m };
+    };
     const taken: Taak[] = [0, 1, 2, 3, 4].map((i) => {
       const hoek = (i / 5) * Math.PI * 2 + 0.3;
-      const m = new THREE.Mesh(taakGeo, new THREE.MeshStandardMaterial({ color: KLEUR.rood.clone(), emissive: KLEUR.rood.clone(), emissiveIntensity: 0.2, roughness: 0.35, transparent: true }));
+      const mt = new THREE.MeshStandardMaterial({ color: KLEUR.rood.clone(), emissive: KLEUR.rood.clone(), emissiveIntensity: 0.2, roughness: 0.35, transparent: true });
+      const { wrap } = maakIcoon(i, mt);
+      const m = wrap as THREE.Mesh;
+      (m as unknown as { material: THREE.Material }).material = mt;
       m.position.set(Math.cos(hoek) * 1.62, -0.62, Math.sin(hoek) * 1.62);
       wereld.add(m);
       const vonk = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: KLEUR.licht, transparent: true, opacity: 0 }));

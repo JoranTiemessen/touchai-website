@@ -437,3 +437,20 @@ p { text-wrap: pretty; }
 
 .case-logo-plat { filter: drop-shadow(0 10px 18px rgba(11,18,32,0.10)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
 .case-kaart:hover .case-logo-plat { transform: translateY(-4px) scale(1.03); }
+
+/* ---------- Agentstoet onder het brein ---------- */
+.stoet-vloer { background: repeating-linear-gradient(90deg, #CFE0EE 0 10px, transparent 10px 18px); animation: stoet-vloer 1s linear infinite; }
+@keyframes stoet-vloer { to { background-position: 18px 0 } }
+.stoet-bak { background: #fff; border: 1.5px solid #BFD8EA; box-shadow: 0 10px 24px -14px rgba(11,18,32,.35); animation: stoet-bak 3s ease-out infinite; animation-delay: 4.6s; }
+@keyframes stoet-bak { 0%, 82% { transform: none } 88% { transform: scale(1.08) } 100% { transform: none } }
+.stoet-loper { display: flex; flex-direction: column; align-items: center; opacity: 0; animation: stoet-loop 9s linear infinite; }
+@keyframes stoet-loop {
+  0% { transform: translateX(-20px); opacity: 0 }
+  6% { opacity: 1 }
+  78% { transform: translateX(min(400px, calc(100vw - 150px))); opacity: 1 }
+  84% { transform: translateX(min(412px, calc(100vw - 138px))); opacity: 0 }
+  100% { transform: translateX(min(412px, calc(100vw - 138px))); opacity: 0 }
+}
+.stoet-kaart { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 3px; padding: 3px 8px; border-radius: 8px; background: #fff; border: 1px solid #D6E4EF; font-size: 11px; font-weight: 600; color: #0B1220; box-shadow: 0 6px 14px -10px rgba(11,18,32,.4); white-space: nowrap; }
+.stoet-vink { display: grid; place-items: center; width: 13px; height: 13px; border-radius: 99px; background: #4A8EBB; color: #fff; font-size: 8px; }
+@media (prefers-reduced-motion: reduce) { .stoet-loper, .stoet-vloer, .stoet-bak { animation: none; } .stoet-loper:first-child { opacity: 1 } }
