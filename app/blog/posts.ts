@@ -9,6 +9,7 @@ export type Post = {
   description: string;
   date: string; // ISO
   dateLabel: string;
+  updated?: string; // ISO, laatste inhoudelijke wijziging na publicatie
   readingMinutes: number;
   category: string;
   body: Block[];
@@ -17,6 +18,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "hoeveel-tijd-kost-repetitief-werk",
+    updated: "2026-07-23",
     title: "Hoeveel tijd kost repetitief werk je team echt?",
     description:
       "Repetitief werk is de stilste kostenpost van het MKB. We laten zien waar de uren weglekken, hoe je het uitrekent, en hoe je die tijd terugwint met AI-agents.",
@@ -80,6 +82,7 @@ export const posts: Post[] = [
   },
   {
     slug: "fulltime-medewerker-besparen-met-ai",
+    updated: "2026-09-24",
     title: "Zo bespaar je een fulltime medewerker met AI-agents",
     description:
       "Vier kern-agents nemen samen 40 uur repetitief werk per week over: een fulltime medewerker aan capaciteit terug, zonder er één aan te nemen. Zo werkt het.",
@@ -107,6 +110,7 @@ export const posts: Post[] = [
   },
   {
     slug: "wat-kost-een-medewerker-echt",
+    updated: "2026-07-23",
     title: "Wat kost een medewerker écht? (fully-loaded uitgelegd)",
     description:
       "Een medewerker kost veel meer dan zijn brutosalaris. We rekenen de fully-loaded kosten voor: salaris, werkgeverslasten, werkplek en verzuim. Al gauw €5.000 per maand.",

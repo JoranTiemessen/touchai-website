@@ -43,7 +43,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: "nl-NL",
     url: `${BASE}/blog/${post.slug}`,
     mainEntityOfPage: `${BASE}/blog/${post.slug}`,

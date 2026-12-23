@@ -15,7 +15,7 @@ const UPDATED: Record<string, string> = {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPublishedPosts();
-  const blogUpdated = posts.length ? posts[0].date : "2026-10-13";
+  const blogUpdated = posts.reduce((m, p) => ((p.updated ?? p.date) > m ? (p.updated ?? p.date) : m), "");
 
   const staticRoutes: MetadataRoute.Sitemap = ["", "/about", "/blog", "/privacy", "/terms"].map((path) => ({
     url: `${BASE}${path}`,
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${BASE}/blog/${p.slug}`,
-    lastModified: new Date(p.date),
+    lastModified: new Date(p.updated ?? p.date),
     priority: 0.6,
   }));
 
