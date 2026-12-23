@@ -8,7 +8,7 @@ const Logo3D = dynamic(() => import("./Logo3D"), { ssr: false, loading: () => <d
 const cases = [
   { slug: "methaplanet", naam: "MethaPlanet", sector: "Groen gas en biomethaan" },
   { slug: "leasetoppers", naam: "LeaseToppers", sector: "Zakelijke autolease" },
-  { slug: "nextwork", naam: "Nextwork", sector: "Recruitmentmarketing" },
+  { slug: "jt-schoonmaak", naam: "JT Schoonmaak", sector: "Schoonmaak" }, // tijdelijk in plaats van Nextwork (Jesper 23-12)
 ];
 
 export default function KlantCases() {

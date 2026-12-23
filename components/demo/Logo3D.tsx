@@ -65,10 +65,28 @@ export default function Logo3D({ slug, naam, kleur = "#4A8EBB" }: { slug: string
         if (weg) return;
         if (!svg) return alsTekst();
         const data = new SVGLoader().parse(svg);
-        const vormen = data.paths.flatMap((p) => SVGLoader.createShapes(p));
-        const geo = new THREE.ExtrudeGeometry(vormen, { depth: 12, bevelEnabled: true, bevelThickness: 1.5, bevelSize: 1, bevelSegments: 3 });
-        geo.scale(1, -1, 1); // SVG-y loopt omlaag
-        plaats(geo);
+        const svgGroep = new THREE.Group();
+        for (const pad of data.paths) {
+          const vulling = (pad.userData?.style?.fill as string) || kleur;
+          if (vulling === "none") continue;
+          const c = new THREE.Color(vulling);
+          const mVoor = new THREE.MeshStandardMaterial({ color: c, roughness: 0.32, metalness: 0.2 });
+          const mZij = new THREE.MeshStandardMaterial({ color: c.clone().multiplyScalar(0.6), roughness: 0.45, metalness: 0.15 });
+          for (const vorm of SVGLoader.createShapes(pad)) {
+            const g = new THREE.ExtrudeGeometry(vorm, { depth: 10, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 0.6, bevelSegments: 3, curveSegments: 10 });
+            svgGroep.add(new THREE.Mesh(g, [mVoor, mZij]));
+          }
+        }
+        svgGroep.scale.y = -1; // SVG-y loopt omlaag
+        const box = new THREE.Box3().setFromObject(svgGroep);
+        const maat = box.getSize(new THREE.Vector3());
+        const midden = box.getCenter(new THREE.Vector3());
+        const schaal = Math.min(5.2 / maat.x, 2.4 / maat.y);
+        const houder = new THREE.Group();
+        svgGroep.position.sub(midden);
+        houder.add(svgGroep);
+        houder.scale.setScalar(schaal);
+        groep.add(houder);
       })
       .catch(() => !weg && alsTekst());
 
@@ -122,7 +140,7 @@ export default function Logo3D({ slug, naam, kleur = "#4A8EBB" }: { slug: string
       io.disconnect();
       kaart?.removeEventListener("pointermove", opMuis);
       kaart?.removeEventListener("pointerleave", uit);
-      groep.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+      groep.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); const mt = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mt)) mt.forEach((x) => x.dispose()); else mt?.dispose(); });
       voor.dispose();
       zij.dispose();
       renderer.dispose();

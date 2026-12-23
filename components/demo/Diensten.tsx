@@ -32,10 +32,10 @@ export default function Diensten() {
   }, []);
 
   return (
-    <section id="diensten" ref={ref} className="relative" style={{ height: `${diensten.length * 55 + 45}vh` }}>
-      <div className="sticky top-0 h-[100dvh] flex flex-col justify-center overflow-hidden">
+    <section id="diensten" ref={ref} className="relative" style={{ height: `${diensten.length * 28 + 75}vh` }}>
+      <div className="sticky top-24 md:top-28 h-[calc(100dvh-6rem)] md:h-[calc(100dvh-7rem)] flex flex-col justify-center overflow-hidden">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-          <div className="label-mono mb-8 text-center" style={{ color: "#3474A0" }}>Wat we bouwen</div>
+          <div className="label-mono mb-5 text-center" style={{ color: "#3474A0" }}>Wat we bouwen</div>
           <ul className="text-center">
             {diensten.map((d, i) => {
               const aan = i === actief;
@@ -43,7 +43,7 @@ export default function Diensten() {
                 <li key={d.t} className="relative">
                   <div
                     className={`dienst-woord inline-block font-bold tracking-[-0.035em] leading-[1.12] transition-all duration-500 ${aan ? "is-aan" : ""}`}
-                    style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: aan ? "clamp(2.2rem, 6vw, 5.2rem)" : "clamp(1.5rem, 3.4vw, 2.9rem)" }}
+                    style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: aan ? "clamp(2.3rem, 6.4vw, 6rem)" : "clamp(1.6rem, 4.2vw, 3.7rem)" }}
                   >
                     {aan && <span className="dienst-hoek" aria-hidden="true" />}
                     {d.t}
@@ -59,7 +59,7 @@ export default function Diensten() {
           </ul>
         </div>
         {/* een agent die meeloopt naar de actieve dienst */}
-        <div className="hidden md:block absolute right-[6%] transition-[top] duration-700 ease-out" style={{ top: `${22 + actief * 10}%` }} aria-hidden="true">
+        <div className="hidden md:block absolute right-[6%] transition-[top] duration-700 ease-out" style={{ top: `${12 + actief * 13}%` }} aria-hidden="true">
           <AgentFiguur maat={48} draagt koffie />
         </div>
       </div>
