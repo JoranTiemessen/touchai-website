@@ -44,7 +44,7 @@ function mat(c: THREE.Color, e = 0) {
   return new THREE.MeshStandardMaterial({ color: c, roughness: 0.38, metalness: 0.05, emissive: c, emissiveIntensity: e });
 }
 
-function maakAgent() {
+function maakAgent(soort: 0 | 1 | 2) {
   const g = new THREE.Group();
   const lijf = new THREE.Group();
   const hoofd = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.44, 0.5, 4, 0.12), mat(KLEUR.blauw));
@@ -91,8 +91,71 @@ function maakAgent() {
     g.add(b);
     return b;
   });
+  // armpjes: links onder de laptop, rechts met het eigen voorwerp
+  const armGeo = new RoundedBoxGeometry(0.08, 0.24, 0.1, 2, 0.035);
+  armGeo.translate(0, -0.12, 0);
+  const armMat = mat(KLEUR.donkerblauw);
+  const armL = new THREE.Group();
+  armL.position.set(-0.25, 0.52, 0);
+  armL.add(new THREE.Mesh(armGeo, armMat));
+  armL.rotation.x = -0.9;
+  const armR = new THREE.Group();
+  armR.position.set(0.25, 0.52, 0);
+  armR.add(new THREE.Mesh(armGeo, armMat));
+  lijf.add(armL, armR);
+
+  const hand = new THREE.Group();
+  hand.position.set(0, -0.26, 0.02);
+  hand.scale.setScalar(1.9);
+  armR.add(hand);
+  const stoom: THREE.Mesh[] = [];
+  if (soort === 0) {
+    // koffiemok met stoom
+    const mok = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.15, 20), mat(new THREE.Color("#FFFFFF")));
+    const koffie = new THREE.Mesh(new THREE.CircleGeometry(0.066, 20), mat(new THREE.Color("#6B4226")));
+    koffie.rotation.x = -Math.PI / 2;
+    koffie.position.y = 0.066;
+    const oor = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 8, 16), mat(new THREE.Color("#FFFFFF")));
+    oor.position.set(0.08, 0, 0);
+    const logo = new THREE.Mesh(new THREE.CircleGeometry(0.03, 16), mat(KLEUR.blauw));
+    logo.position.set(0, 0, 0.073);
+    const mokGroep = new THREE.Group();
+    mokGroep.add(mok, koffie, oor, logo);
+    mokGroep.position.set(0, -0.02, 0.07);
+    hand.add(mokGroep);
+    for (let i = 0; i < 3; i++) {
+      const w = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 }));
+      w.position.set(0, 0.1, 0.07);
+      hand.add(w);
+      stoom.push(w);
+    }
+  } else if (soort === 1) {
+    // stapel mappen
+    const kleuren = ["#4A8EBB", "#F2C14E", "#C2413F"];
+    kleuren.forEach((k, i) => {
+      const map = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.035, 0.26, 2, 0.01), mat(new THREE.Color(k)));
+      map.position.set((i - 1) * 0.012, i * 0.038, 0.1);
+      map.rotation.y = (i - 1) * 0.12;
+      hand.add(map);
+    });
+    const papier = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.012, 0.24, 1, 0.004), mat(new THREE.Color("#FFFFFF")));
+    papier.position.set(0, 0.12, 0.1);
+    hand.add(papier);
+    hand.rotation.x = 0.9; // stapel plat houden
+  } else {
+    // vergrootglas
+    const glas = new THREE.Group();
+    const rand = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 10, 28), mat(new THREE.Color("#1D3F57")));
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.085, 24), new THREE.MeshStandardMaterial({ color: KLEUR.licht, transparent: true, opacity: 0.45, roughness: 0.05, side: THREE.DoubleSide }));
+    const steel = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.14, 10), mat(new THREE.Color("#F2C14E")));
+    steel.position.y = -0.155;
+    glas.add(rand, lens, steel);
+    glas.position.set(0, 0.06, 0.12);
+    hand.add(glas);
+  }
+
   g.add(lijf);
-  return { g, lijf, benen, lamp, ogen, scharnier, gloedMat };
+  return { g, lijf, benen, lamp, ogen, scharnier, gloedMat, armL, armR, hand, stoom, soort };
 }
 
 export default function AgentBrein3D({ className = "" }: { className?: string }) {
@@ -197,9 +260,9 @@ export default function AgentBrein3D({ className = "" }: { className?: string })
       return { mesh: m, hoek, staat: "rood", t: 0, wacht: 0, vonk };
     });
 
-    const agents = [0, 2.1, 4.2].map((hoek) => {
-      const a = maakAgent();
-      a.g.scale.setScalar(0.62);
+    const agents = [0, 2.1, 4.2].map((hoek, i) => {
+      const a = maakAgent(i as 0 | 1 | 2);
+      a.g.scale.setScalar(0.72);
       wereld.add(a.g);
       return { ...a, hoek, werkt: -1, werkT: 0 };
     });
@@ -274,6 +337,18 @@ export default function AgentBrein3D({ className = "" }: { className?: string })
         a.gloedMat.opacity += ((werkend ? 0.6 + Math.sin(tijd * 14) * 0.25 : 0) - a.gloedMat.opacity) * 0.2;
         (a.lamp.material as THREE.MeshStandardMaterial).emissiveIntensity = werkend ? 2.5 + Math.sin(tijd * 12) : 1.2 + Math.sin(tijd * 3) * 0.6;
         a.ogen.scale.y = (tijd + a.hoek) % 4.2 < 0.12 ? 0.15 : 1;
+        // armen: rechts zwaait mee bij lopen; bij werken typen beide handen
+        const armDoel = werkend ? -0.95 + Math.sin(tijd * 24) * 0.08 : -0.55 + Math.sin(fase) * 0.25;
+        a.armR.rotation.x += (armDoel - a.armR.rotation.x) * 0.2;
+        a.armL.rotation.x = werkend ? -0.95 + Math.sin(tijd * 24 + 1.5) * 0.08 : -0.9;
+        if (a.soort === 2) a.hand.rotation.z = werkend ? 0 : Math.sin(tijd * 2.2) * 0.5; // zoeken
+        if (a.soort === 0) a.hand.rotation.x = -a.armR.rotation.x - 0.0; // mok rechtop
+        a.stoom.forEach((w, k) => {
+          const f = (tijd * 0.6 + k / 3) % 1;
+          w.position.set(Math.sin(f * 6 + k) * 0.02, 0.09 + f * 0.22, 0.07);
+          (w.material as THREE.MeshBasicMaterial).opacity = 0.55 * (1 - f);
+          w.scale.setScalar(0.7 + f * 1.1);
+        });
       }
 
       for (const tk of taken) {

@@ -42,7 +42,7 @@ export default function FaqDemo() {
               style={{ boxShadow: "0 8px 24px -10px rgba(42,94,131,0.75)" }}>
               Plan het gesprek
             </a>
-            <div className="hidden sm:block" aria-hidden="true"><AgentFiguur maat={46} /></div>
+            <div className="hidden sm:block" aria-hidden="true"><AgentFiguur maat={46} koffie /></div>
           </div>
         </div>
 

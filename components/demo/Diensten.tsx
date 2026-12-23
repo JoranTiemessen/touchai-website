@@ -60,7 +60,7 @@ export default function Diensten() {
         </div>
         {/* een agent die meeloopt naar de actieve dienst */}
         <div className="hidden md:block absolute right-[6%] transition-[top] duration-700 ease-out" style={{ top: `${22 + actief * 10}%` }} aria-hidden="true">
-          <AgentFiguur maat={48} draagt />
+          <AgentFiguur maat={48} draagt koffie />
         </div>
       </div>
     </section>

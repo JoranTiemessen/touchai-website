@@ -3,11 +3,13 @@ export default function AgentFiguur({
   lopen = false,
   links = false,
   draagt = false,
+  koffie = false,
   maat = 44,
 }: {
   lopen?: boolean;
   links?: boolean;
   draagt?: boolean;
+  koffie?: boolean;
   maat?: number;
 }) {
   return (
@@ -38,6 +40,15 @@ export default function AgentFiguur({
             <line x1="30" y1="32" x2="37" y2="32" stroke="#9FCAE3" strokeWidth="1.4" />
             <line x1="30" y1="35.5" x2="37" y2="35.5" stroke="#9FCAE3" strokeWidth="1.4" />
             <line x1="30" y1="39" x2="34" y2="39" stroke="#9FCAE3" strokeWidth="1.4" />
+          </g>
+        )}
+        {koffie && (
+          <g>
+            <path className="agent-stoom" d="M5 22c-1.5-2 1.5-3 0-5" stroke="#9FCAE3" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+            <path className="agent-stoom agent-stoom-2" d="M9 22c-1.5-2 1.5-3 0-5" stroke="#9FCAE3" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+            <rect x="2" y="24" width="10" height="11" rx="2" fill="#ffffff" stroke="#B8DDF2" />
+            <path d="M12 27h1.5a2 2 0 010 4H12" stroke="#B8DDF2" strokeWidth="1.4" fill="none" />
+            <circle cx="7" cy="29.5" r="1.8" fill="#4A8EBB" />
           </g>
         )}
       </g>

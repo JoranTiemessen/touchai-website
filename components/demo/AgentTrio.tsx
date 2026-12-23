@@ -29,7 +29,7 @@ export default function AgentTrio() {
       <div className={`agent-trio ${binnen ? "is-binnen" : ""}`}>
         {[0, 1, 2].map((i) => (
           <div key={i} className="agent-trio-lid" style={{ transitionDelay: `${i * 0.18}s` }}>
-            <AgentFiguur lopen={lopen} maat={i === 1 ? 64 : 52} draagt={i === 1} />
+            <AgentFiguur lopen={lopen} maat={i === 1 ? 64 : 52} draagt={i === 1} koffie={i === 0} />
           </div>
         ))}
         <div className={`agent-trio-ballon ${binnen && !lopen ? "is-zichtbaar" : ""}`}>Wij staan klaar.</div>
