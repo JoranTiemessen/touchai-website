@@ -121,10 +121,6 @@ export default function StijlA() {
             </h2>
             <div className="max-w-[60ch] space-y-5 text-[18px] leading-[1.65] text-[#3F5466]">
               <p>
-                We nemen maximaal twee nieuwe projecten per maand aan. Zo bouwen we jouw agents zelf, met
-                de tijd die ervoor nodig is.
-              </p>
-              <p>
                 In het eerste gesprek kijken we waar het werk zit dat elke week terugkomt. Op dag 10 draait je eerste
                 agent op je eigen werk. Binnen 30 dagen draait de rest. Werkt het dan niet, dan krijg je je investering
                 terug en blijven de agents gewoon staan.
