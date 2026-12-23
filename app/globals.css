@@ -240,3 +240,74 @@ p { text-wrap: pretty; }
 .navpill .link-underline::after { background: #9FCAE3; }
 .navpill a.btn-primary,
 .navpill a[class*="bg-brand"] { color: #0B1220; }
+
+/* ---------- Demo rebrand (alleen onder .demo-rebrand, raakt de live pagina's niet) ---------- */
+.demo-rebrand { isolation: isolate; }
+.demo-rebrand::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(42,94,131,0.16) 1px, transparent 1.4px);
+  background-size: 15px 15px;
+}
+/* één achtergrond: geen beige of witte secties meer, de puntjes lopen door */
+.demo-rebrand section { background: transparent !important; }
+.demo-rebrand [style*="F7F6F3"],
+.demo-rebrand [style*="247, 246, 243"] { background: #F3F7FA !important; }
+.demo-rebrand section[style*="F7F6F3"],
+.demo-rebrand section[style*="247, 246, 243"] { background: transparent !important; }
+
+/* de rail met de lopende agent */
+.agent-rail {
+  position: fixed;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  height: 66px;
+  z-index: 45;
+  pointer-events: none;
+}
+@media (max-width: 767px) { .agent-rail { bottom: 86px; left: 14px; right: 14px; } }
+.agent-rail-lijn {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 2px; border-radius: 2px;
+  background: rgba(42,94,131,0.14);
+}
+.agent-rail-gedaan { height: 100%; border-radius: 2px; background: #4A8EBB; }
+.agent-rail-loper { position: absolute; bottom: 2px; width: 44px; }
+.agent-ballon {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(320px, 70vw);
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #0B1220;
+  color: #E2ECF6;
+  font-size: 13px;
+  line-height: 1.4;
+  animation: ballonIn 0.35s cubic-bezier(0.16,1,0.3,1) both, ballonUit 0.4s ease 4s forwards;
+}
+@keyframes ballonUit { to { opacity: 0; } }
+.agent-ballon.is-links { left: 0; transform: none; animation-name: ballonInZij, ballonUit; }
+.agent-ballon.is-rechts { left: auto; right: 0; transform: none; animation-name: ballonInZij, ballonUit; }
+@keyframes ballonInZij { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes ballonIn { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.agent-figuur .agent-been { transform-box: fill-box; transform-origin: 50% 0; }
+.agent-figuur.is-lopen .agent-been-l { animation: beenL 0.32s ease-in-out infinite alternate; }
+.agent-figuur.is-lopen .agent-been-r { animation: beenL 0.32s ease-in-out infinite alternate-reverse; }
+.agent-figuur.is-lopen .agent-lijf { animation: hupje 0.16s ease-in-out infinite alternate; }
+.agent-figuur .agent-ogen { transform-box: fill-box; transform-origin: 50% 50%; animation: knipper 4.5s infinite; }
+.agent-figuur .agent-lampje { animation: lampje 1.8s ease-in-out infinite; }
+@keyframes beenL { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes hupje { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+@keyframes knipper { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes lampje { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .agent-figuur *, .agent-ballon { animation: none !important; }
+}
