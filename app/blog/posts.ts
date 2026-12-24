@@ -235,7 +235,7 @@ export const posts: Post[] = [
         "De besparing wordt nooit gemeten, dus niemand weet of het werkt",
       ]},
       { type: "h2", text: "Wat agents anders doen" },
-      { type: "p", text: "Omdat de agents op je bestaande systemen draaien en samenwerken, nemen ze het werk end-to-end over in plaats van één stukje. En omdat adoptie erbij hoort en we meten of het werk echt door de agents loopt, blijft de besparing ook staan." },
+      { type: "p", text: "Omdat de agents op je bestaande systemen draaien en samenwerken, nemen ze het werk end-to-end over in plaats van één stukje. En omdat adoptie en meting zijn ingebakken, blijft de besparing ook echt staan." },
       { type: "p", text: "Bij Touch AI draait je eerste agent op dag 10, de rest binnen 30 dagen, op de systemen die je al gebruikt." },
     ],
   },
@@ -260,7 +260,6 @@ export const posts: Post[] = [
       { type: "p", text: "Na verzending volgt de agent automatisch op met de juiste timing en toon, tot de klant reageert of tekent. Zo krijgt elke verstuurde offerte een opvolging." },
       { type: "h2", text: "Wat het oplevert" },
       { type: "ul", items: [
-        "Een concept-offerte klaar zonder dat iemand hem uittypt",
         "Consistente, professionele offertes zonder tikfouten",
         "Elke offerte wordt opgevolgd tot de klant reageert",
       ]},
