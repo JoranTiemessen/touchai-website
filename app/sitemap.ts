@@ -9,7 +9,7 @@ export const revalidate = 3600;
 // Datum van de laatste inhoudelijke wijziging per pagina; bijwerken als de tekst verandert.
 const UPDATED: Record<string, string> = {
   "": "2026-12-23", // homepage in het nieuwe ontwerp
-  "/about": "2026-10-13",
+  "/about": "2026-12-24", // nieuwe stijl en tekst (S3)
   "/privacy": "2026-10-27", // cookie- en pixelalinea (72fdd74)
   "/terms": "2026-10-13",
 };
