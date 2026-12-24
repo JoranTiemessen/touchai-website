@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { pageMeta, breadcrumbs, JsonLd } from "@/lib/seo";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import NavbarDemo from "@/components/demo/NavbarDemo";
 import Footer from "@/components/Footer";
-import { getPublishedPosts } from "./posts";
+import { getPublishedPosts, authors } from "./posts";
+
+const KOP = { fontFamily: "'Inter Tight', sans-serif", color: "#0B1220" } as const;
 
 // Vernieuw elk uur zodat date-gated posts automatisch op hun publicatiedag verschijnen.
 export const revalidate = 3600;
@@ -17,30 +19,18 @@ export const metadata: Metadata = pageMeta({
 
 export default function BlogIndex() {
   return (
-    <main className="relative bg-white">
+    <main className="relative demo-rebrand">
       <JsonLd data={breadcrumbs([{ name: "Blog", path: "/blog" }])} />
-      <Navbar />
+      <NavbarDemo />
 
       <section className="relative pt-40 pb-14 md:pt-48 md:pb-16 overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 60% 50% at 70% -10%, rgba(110,173,212,0.10) 0%, transparent 70%)" }}
-        />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold tracking-wider uppercase mb-7"
-            style={{ background: "rgba(110,173,212,0.06)", borderColor: "rgba(110,173,212,0.25)", color: "#6EADD4" }}
-          >
-            Inzichten
-          </div>
-          <h1
-            className="text-5xl sm:text-6xl font-bold text-gray-900 leading-[1.06] tracking-[-0.03em] mb-6"
-            style={{ fontFamily: "'Inter Tight', sans-serif" }}
-          >
+          <div className="label-mono mb-6" style={{ color: "#3474A0" }}>Inzichten</div>
+          <h1 className="text-5xl sm:text-6xl font-bold leading-[1.06] tracking-[-0.035em] mb-6" style={KOP}>
             Blog
           </h1>
           <p className="text-lg md:text-xl text-gray-500 leading-[1.7] max-w-2xl mx-auto">
-            Praktische inzichten over AI-automatisering voor het MKB. Geen hype, wel resultaat.
+            Wat we leren bij het bouwen van AI-agents voor het MKB, geschreven door Joran en Jesper.
           </p>
         </div>
       </section>
@@ -60,23 +50,15 @@ export default function BlogIndex() {
                 }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span
-                    className="text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full"
-                    style={{ background: "rgba(110,173,212,0.10)", color: "#4A8EBB", border: "1px solid rgba(110,173,212,0.22)" }}
-                  >
-                    {post.category}
-                  </span>
-                  <span className="text-xs text-gray-400">{post.readingMinutes} min lezen</span>
+                  <span className="label-mono" style={{ color: "#3474A0" }}>{post.category}</span>
+                  <span className="text-xs text-gray-500">{post.readingMinutes} min lezen</span>
                 </div>
-                <h2
-                  className="text-xl font-bold text-gray-900 tracking-[-0.01em] mb-3 leading-snug group-hover:text-brand-500 transition-colors duration-200"
-                  style={{ fontFamily: "'Inter Tight', sans-serif" }}
-                >
+                <h2 className="text-xl font-bold tracking-[-0.02em] mb-3 leading-snug group-hover:text-brand-500 transition-colors duration-200" style={KOP}>
                   {post.title}
                 </h2>
                 <p className="text-sm text-gray-500 leading-[1.7] mb-6 flex-1">{post.description}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-400">{post.dateLabel}</span>
+                  <span className="text-xs text-gray-500">{authors[post.author].name} · {post.dateLabel}</span>
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500">
                     Lees meer
                     <svg className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" viewBox="0 0 14 14" fill="none">
