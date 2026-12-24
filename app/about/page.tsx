@@ -3,7 +3,6 @@ import { pageMeta, breadcrumbs, JsonLd } from "@/lib/seo";
 import Image from "next/image";
 import NavbarDemo from "@/components/demo/NavbarDemo";
 import Footer from "@/components/Footer";
-import WijsNaar from "@/components/demo/WijsNaar";
 
 // /about in de stijl van het goedgekeurde ontwerp (S3), tekst = bewijs/S2/tekst.md sectie 13 (akkoord 23-12).
 export const metadata: Metadata = pageMeta({
@@ -145,7 +144,6 @@ export default function AboutPage() {
             Daarna weet je welke processen eruit kunnen en wat ze je nu kosten. Binnen vijf werkdagen heb je gratis je implementatieplan, ook als je daarna niet met ons verder gaat.
           </p>
           <div className="mt-10 flex items-center justify-center gap-3">
-            <WijsNaar kant="links">
             <a
               href={CAL_URL}
               target="_blank"
@@ -158,7 +156,6 @@ export default function AboutPage() {
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            </WijsNaar>
           </div>
         </div>
       </section>

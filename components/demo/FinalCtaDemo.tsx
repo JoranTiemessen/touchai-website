@@ -1,4 +1,3 @@
-import WijsNaar from "./WijsNaar";
 
 const punten = ["Gratis implementatieplan binnen 5 werkdagen", "Eerste agent op dag 10", "In je eigen accounts"];
 
@@ -38,7 +37,6 @@ export default function FinalCtaDemo() {
         </p>
 
         <div className="mt-10">
-        <WijsNaar kant="links">
         <a
           href="https://calendly.com/joran-touchaiagency/30min"
           target="_blank"
@@ -51,7 +49,6 @@ export default function FinalCtaDemo() {
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
-        </WijsNaar>
         </div>
 
         <p className="mt-6 text-[15px] text-gray-400">

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import WijsNaar from "./WijsNaar";
 
 export default function NavbarDemo() {
   const [scrolled, setScrolled] = useState(false);
@@ -69,7 +68,6 @@ export default function NavbarDemo() {
 
           {/* CTA */}
           <div className="hidden md:block">
-            <WijsNaar kant="links" onder herhaal maat={30}>
             <a
               href="https://calendly.com/joran-touchaiagency/30min"
               target="_blank"
@@ -79,7 +77,6 @@ export default function NavbarDemo() {
             >
               Plan het gesprek
             </a>
-            </WijsNaar>
           </div>
 
           {/* Mobile menu toggle */}

@@ -5,7 +5,6 @@
 // Wat een agent overneemt: 80%, de grens uit onze garantie. Geen andere aannames.
 import { useEffect, useRef, useState } from "react";
 import AgentFiguur from "./AgentFiguur";
-import WijsNaar from "./WijsNaar";
 
 const CAL_URL = "https://calendly.com/joran-touchaiagency/30min";
 const CBS_UURKOSTEN = 47.6;
@@ -122,12 +121,10 @@ export default function RekenAgent() {
           <div className="text-[13px]" style={{ color: "rgba(226,236,246,0.7)" }}>Terug per jaar</div>
           <div className="tabular text-3xl font-bold tracking-[-0.02em] text-white" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{euro(tTerug)}</div>
         </div>
-        <WijsNaar kant="links" donker>
           <a href={CAL_URL} target="_blank" rel="noopener noreferrer"
           className="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-brand-400 text-white font-semibold text-[15px] hover:bg-brand-300 transition-colors duration-150">
           Plan het gesprek
         </a>
-        </WijsNaar>
       </div>
       <p className="text-[11.5px] text-gray-400 leading-snug px-1 pt-3">
         Na het gesprek krijg je gratis een implementatieplan, ook als je niet met ons verder gaat. Uurkosten standaard €47,60: gemiddelde loonkosten per gewerkt uur in Nederland, CBS 2025. Agent neemt 80% over: de grens uit onze garantie.

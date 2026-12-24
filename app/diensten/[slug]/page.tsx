@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import NavbarDemo from "@/components/demo/NavbarDemo";
 import Footer from "@/components/Footer";
-import WijsNaar from "@/components/demo/WijsNaar";
 import { pageMeta, breadcrumbs, JsonLd, BASE, ORG_ID } from "@/lib/seo";
 import { diensten, getDienst } from "@/lib/diensten";
 import { getCase } from "@/lib/cases";
@@ -124,7 +123,6 @@ export default function DienstPage({ params }: { params: { slug: string } }) {
             Binnen vijf werkdagen krijg je gratis een implementatieplan, ook als je daarna niet met ons verder gaat.
           </p>
           <div className="mt-8 flex items-center justify-center">
-            <WijsNaar kant="links">
               <a
                 href={CAL_URL}
                 target="_blank"
@@ -134,7 +132,6 @@ export default function DienstPage({ params }: { params: { slug: string } }) {
               >
                 Plan het gesprek
               </a>
-            </WijsNaar>
           </div>
         </div>
       </section>
