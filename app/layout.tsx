@@ -67,6 +67,7 @@ const orgJsonLd = {
       image: `${BASE}/jesper.jpeg`,
       url: `${BASE}/about`,
       worksFor: { "@id": ORG_ID },
+      sameAs: ["https://www.linkedin.com/in/jesper-tiemessen-757a3728b"],
     },
   ],
 };
