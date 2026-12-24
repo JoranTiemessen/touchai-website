@@ -57,7 +57,7 @@ export default function AgentRail() {
         <div className="agent-rail-gedaan" style={{ width: `${voortgang * 100}%` }} />
       </div>
       <div className="agent-rail-loper" style={{ left: `calc(${voortgang} * (100% - 44px))` }}>
-        <div className={`agent-ballon ${voortgang < 0.2 ? "is-links" : voortgang > 0.8 ? "is-rechts" : ""}`} key={zin}>{zin}</div>
+        <div className={`agent-ballon ${voortgang > 0.55 ? "is-rechts" : ""}`} key={zin}>{zin}</div>
         <AgentFiguur lopen={lopen} links={links} draagt={voortgang > 0.12} />
       </div>
     </div>
