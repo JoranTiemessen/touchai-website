@@ -8,6 +8,8 @@ Touch AI is van Jesper en Joran Tiemessen. Ze bouwen de agents zelf: voor aanvra
 
 - [Home](https://www.touchaiagency.com/): wat we doen, hoe een traject loopt, wat het kost, veelgestelde vragen
 - [Over ons](https://www.touchaiagency.com/about): wie Jesper en Joran zijn en hoe we werken
+- [Diensten](https://www.touchaiagency.com/diensten): zes agents (aanvragen, offertes, opvolging, facturatie, controle, bewaking), elk met een eigen pagina
+- [Cases](https://www.touchaiagency.com/cases/methaplanet): MethaPlanet, [LeaseToppers](https://www.touchaiagency.com/cases/leasetoppers) en [JT Schoonmaak](https://www.touchaiagency.com/cases/jt-schoonmaak)
 - [Blog](https://www.touchaiagency.com/blog): artikelen over AI-agents en repetitief werk in het MKB
 
 ## Contact

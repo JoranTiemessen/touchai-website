@@ -17,6 +17,7 @@ export default function NavbarDemo() {
   const navLinks = [
     { label: "Waar zit het werk", href: "/#ai-team" },
     { label: "Aanpak", href: "/#aanpak" },
+    { label: "Diensten", href: "/diensten" },
     { label: "Wat het kost", href: "/#prijs" },
     { label: "Over ons", href: "/about" },
     { label: "Blog", href: "/blog" },

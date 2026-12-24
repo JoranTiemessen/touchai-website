@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "./blog/posts";
 import { BASE } from "@/lib/seo";
 import { zichtbareCases } from "@/lib/cases";
+import { diensten } from "@/lib/diensten";
 
 // Vernieuw elk uur zodat nieuw gepubliceerde posts vanzelf in de sitemap komen.
 export const revalidate = 3600;
@@ -36,5 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...caseRoutes, ...postRoutes];
+  // Dienstpagina's (S7), tekst goedgekeurd 24-12.
+  const dienstRoutes: MetadataRoute.Sitemap = ["/diensten", ...diensten.map((d) => `/diensten/${d.slug}`)].map((path) => ({
+    url: `${BASE}${path}`,
+    lastModified: new Date("2026-12-24"),
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...dienstRoutes, ...caseRoutes, ...postRoutes];
 }
