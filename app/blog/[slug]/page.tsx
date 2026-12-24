@@ -107,7 +107,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
           {/* Beeld: alleen een echte foto of schermafbeelding; zonder beeld geen leeg kader */}
           {post.image && (
             <figure className="mb-10 rounded-2xl overflow-hidden border border-gray-100">
-              <Image src={post.image.src} alt={post.image.alt} width={1344} height={756} className="w-full h-auto" />
+              <Image src={post.image.src} alt={post.image.alt} width={1344} height={756} sizes="(max-width: 768px) 100vw, 768px" priority className="w-full h-auto" />
             </figure>
           )}
 

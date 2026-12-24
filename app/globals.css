@@ -323,7 +323,8 @@ p { text-wrap: pretty; }
   animation-name: kopIn, glans; animation-duration: 0.9s, 6s; animation-timing-function: cubic-bezier(0.16,1,0.3,1), ease-in-out;
   animation-fill-mode: forwards, none; animation-iteration-count: 1, infinite; }
 @keyframes glans { 0% { background-position: 100% 0; } 35%, 100% { background-position: -50% 0; } }
-.tekst-in { animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.7s both; }
+.tekst-in { animation: schuifIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s both; }
+@keyframes schuifIn { from { transform: translateY(16px); } to { transform: none; } }
 .scene-in { animation: sceneIn 1.4s cubic-bezier(0.16,1,0.3,1) 0.5s both; }
 @keyframes sceneIn { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
 
