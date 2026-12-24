@@ -135,7 +135,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="py-6 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-gray-600">
-            &copy; {currentYear} Touch AI Agency. Alle rechten voorbehouden.
+            &copy; {currentYear} Touch AI Agency (Touchaiagency VOF), KvK 86127551. Alle rechten voorbehouden.
           </p>
           <div className="flex gap-6">
             <a href="/privacy" className="text-xs text-gray-600 hover:text-gray-400 transition-colors duration-200">

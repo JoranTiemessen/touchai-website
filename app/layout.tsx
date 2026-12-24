@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Organization met sameAs: LinkedIn-bedrijfspagina, KvK en Wikidata komen erbij zodra Jesper ze aanlevert (S9).
+// Organization: KvK 86127551 (Touchaiagency VOF, bron scripts/contract-maken.py). LinkedIn-bedrijfspagina en Wikidata in sameAs zodra die er zijn (S9).
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -37,6 +37,8 @@ const orgJsonLd = {
       description:
         "AI-agents die het terugkerende werk overnemen bij Nederlandse MKB-bedrijven, op de systemen die ze al gebruiken.",
       areaServed: "NL",
+      legalName: "Touchaiagency VOF",
+      identifier: { "@type": "PropertyValue", propertyID: "KvK", value: "86127551" },
       founder: [{ "@id": JORAN_ID }, { "@id": JESPER_ID }],
     },
     {
