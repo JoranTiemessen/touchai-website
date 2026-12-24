@@ -118,9 +118,6 @@ Het hangt af van hoeveel processen eruit kunnen, en dat weten we pas als we ze s
           <p className="mt-4 text-sm text-gray-400">
             Eén prijs voor het geheel, afgestemd op het aantal processen dat we overnemen.
           </p>
-          <p className="mt-2 text-sm font-semibold" style={{ color: "#3474A0" }}>
-            We nemen maximaal 2 nieuwe trajecten per maand aan.
-          </p>
         </div>
       </div>
     </section>

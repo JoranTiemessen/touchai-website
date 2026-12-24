@@ -1,0 +1,18 @@
+# Touch AI Agency
+
+> AI-agents die het terugkerende werk overnemen bij Nederlandse MKB-bedrijven van 10 tot 100 medewerkers, op de systemen die ze al gebruiken. Eerste agent draait op dag 10. Werkt het niet binnen 30 dagen, dan krijg je je investering terug en blijven de agents staan.
+
+Touch AI is van Jesper en Joran Tiemessen. Ze bouwen de agents zelf: voor aanvragen, offertes, facturen, opvolging en ander werk dat elke week terugkomt, in mail, WhatsApp, CRM, planning en boekhouding.
+
+## Belangrijkste pagina's
+
+- [Home](https://www.touchaiagency.com/): wat we doen, hoe een traject loopt, wat het kost, veelgestelde vragen
+- [Over ons](https://www.touchaiagency.com/about): wie Jesper en Joran zijn en hoe we werken
+- [Diensten](https://www.touchaiagency.com/diensten): zes agents (aanvragen, offertes, opvolging, facturatie, controle, bewaking), elk met een eigen pagina
+- [Cases](https://www.touchaiagency.com/cases/methaplanet): MethaPlanet, [LeaseToppers](https://www.touchaiagency.com/cases/leasetoppers) en [JT Schoonmaak](https://www.touchaiagency.com/cases/jt-schoonmaak)
+- [Blog](https://www.touchaiagency.com/blog): artikelen over AI-agents en repetitief werk in het MKB
+
+## Contact
+
+- [Plan een gesprek](https://calendly.com/joran-touchaiagency/30min)
+- E-mail: info@touchaiagency.com

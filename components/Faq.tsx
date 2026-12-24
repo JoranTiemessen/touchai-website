@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "Voor welke bedrijven is dit?",
-    a: "Nederlandse MKB-bedrijven vanaf ongeveer tien man waar elke week hetzelfde werk terugkomt. Zijn er minder dan vier van dat soort processen, dan zeggen we dat op het gesprek gewoon tegen je. We nemen maximaal 2 nieuwe trajecten per maand aan.",
+    a: "Nederlandse MKB-bedrijven vanaf ongeveer tien man waar elke week hetzelfde werk terugkomt. Zijn er minder dan vier van dat soort processen, dan zeggen we dat op het gesprek gewoon tegen je.",
   },
 ];
 

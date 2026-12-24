@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta, breadcrumbs, JsonLd } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacybeleid · Touch AI Agency",
-  description: "Hoe Touch AI Agency omgaat met persoonsgegevens: welke gegevens we verwerken, waarom, en welke rechten je hebt.",
-  alternates: { canonical: "/privacy" },
-};
+  description:
+    "Hoe Touch AI Agency omgaat met persoonsgegevens: welke gegevens we verwerken, waarom, en welke rechten je hebt.",
+  path: "/privacy",
+});
 
 export default function PrivacyPolicy() {
   return (
     <main className="relative bg-white">
+      <JsonLd data={breadcrumbs([{ name: "Privacybeleid", path: "/privacy" }])} />
       <Navbar />
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-24">

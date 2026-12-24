@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta, breadcrumbs, JsonLd } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Algemene voorwaarden · Touch AI Agency",
-  description: "De algemene voorwaarden van Touch AI Agency voor onze diensten.",
-  alternates: { canonical: "/terms" },
-};
+  description:
+    "De algemene voorwaarden van Touch AI Agency voor onze diensten.",
+  path: "/terms",
+});
 
 export default function TermsOfService() {
   return (
     <main className="relative bg-white">
+      <JsonLd data={breadcrumbs([{ name: "Algemene voorwaarden", path: "/terms" }])} />
       <Navbar />
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-24">

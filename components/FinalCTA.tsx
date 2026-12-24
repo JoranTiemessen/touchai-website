@@ -54,7 +54,7 @@ export default function FinalCTA() {
 
         <p className="mt-10 pt-8 text-[15px] text-gray-400 max-w-xl mx-auto" style={{ borderTop: "1px solid rgba(11,18,32,0.08)" }}>
           Voor Nederlandse MKB-bedrijven vanaf ongeveer tien man waar elke week hetzelfde werk
-          terugkomt. We nemen maximaal twee nieuwe trajecten per maand aan.
+          terugkomt.
         </p>
       </div>
     </section>

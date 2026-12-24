@@ -4,7 +4,7 @@ const steps = [
     when: "Dag 0",
     title: "Het gesprek",
     description:
-      "Wij vragen door tot er vier tot zes processen op tafel liggen die eruit kunnen. In jouw woorden. Die lijst is meteen de opdracht: je weet precies wat je koopt voordat we beginnen.",
+      "Wij vragen door tot er vier tot zes processen op tafel liggen die eruit kunnen. In jouw woorden. Binnen vijf werkdagen krijg je daar gratis een implementatieplan voor, ook als je niet met ons verder gaat.",
   },
   {
     number: "02",
