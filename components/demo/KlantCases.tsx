@@ -69,31 +69,7 @@ export default function KlantCases() {
           ))}
         </div>
 
-        {/* plaats voor de video van Sander */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-center">
-          <div className="video-plek relative aspect-video rounded-2xl overflow-hidden">
-            <div className="absolute inset-0 grid place-items-center">
-              <span className="video-knop grid place-items-center w-20 h-20 rounded-full">
-                <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#0B1220" /></svg>
-              </span>
-            </div>
-            <div className="absolute left-5 bottom-5 right-5 flex items-end justify-between gap-4">
-              <div>
-                <div className="text-white font-semibold text-[17px]">Sander, Nextwork</div>
-                <div className="text-[13px]" style={{ color: "rgba(226,236,246,0.7)" }}>Video volgt</div>
-              </div>
-              <div className="label-mono" style={{ color: "rgba(159,202,227,0.8)" }}>Klantvideo</div>
-            </div>
-          </div>
-          <div>
-            <h3 className="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-gray-900 mb-4" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
-              Hoor het van de klant zelf.
-            </h3>
-            <p className="text-[17px] text-gray-500 leading-[1.7]">
-              Sander vertelt wat er bij Nextwork veranderde sinds de agents meedraaien. Geen script, gewoon zijn verhaal.
-            </p>
-          </div>
-        </div>
+        {/* video van Sander komt later: dan hier components/VideoTestimonial.tsx met youtubeId (besluit Jesper 24-12) */}
       </div>
     </section>
   );
