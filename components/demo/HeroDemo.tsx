@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import RekenAgent from "./RekenAgent";
 import AgentStoet from "./AgentStoet";
+import Image from "next/image";
+import { useMag3D } from "./useMag3D";
 
 // 3D laadt pas in de browser, na de tekst
 const AgentBrein3D = dynamic(() => import("./AgentBrein3D"), { ssr: false, loading: () => <div className="h-full w-full" /> });
@@ -15,6 +17,7 @@ const stats = [
 ];
 
 export default function HeroDemo() {
+  const mag3D = useMag3D();
 
   return (
     <section className="relative min-h-[92dvh] flex items-center pt-28 overflow-hidden">
@@ -68,7 +71,18 @@ export default function HeroDemo() {
           {/* de 3D-scène: agents nemen het werk over */}
           <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 self-start scene-in lg:sticky lg:top-24 -mt-6 lg:mt-0">
             <div className="relative h-[330px] sm:h-[440px] lg:h-[640px] -mx-6 lg:mr-0 lg:ml-0">
-              <AgentBrein3D className="h-full w-full" />
+              {mag3D ? (
+                <AgentBrein3D className="h-full w-full" />
+              ) : (
+                <Image
+                  src="/brein-mobiel.webp"
+                  alt="Het brein van puntjes met drie agents die het werk overnemen"
+                  width={780}
+                  height={660}
+                  priority
+                  className="h-full w-full object-contain"
+                />
+              )}
             </div>
             <div className="-mt-2 lg:-mt-24"><AgentStoet /></div>
           </div>
