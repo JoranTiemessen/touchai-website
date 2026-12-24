@@ -4,14 +4,12 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { zichtbareCases } from "@/lib/cases";
-import { useMag3D } from "./useMag3D";
 
 const Logo3D = dynamic(() => import("./Logo3D"), { ssr: false, loading: () => <div className="h-full w-full" /> });
 
 const cases = zichtbareCases();
 
 export default function KlantCases() {
-  const mag3D = useMag3D();
   return (
     <section id="cases" className="relative py-24 md:py-32 overflow-hidden">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,7 +27,7 @@ export default function KlantCases() {
           {cases.map((c) => (
             <Link key={c.slug} href={`/cases/${c.slug}`} data-case className="case-kaart group block rounded-2xl bg-white overflow-hidden">
               <div className="relative h-[220px] case-podium">
-                {c.logo3d && mag3D ? (
+                {c.logo3d ? (
                   <Logo3D slug={c.slug} naam={c.naam} />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center px-10">
