@@ -36,6 +36,8 @@ export default function TrustDemo() {
                 <img
                   src={c.logo}
                   alt={c.name}
+                  loading="lazy"
+                  decoding="async"
                   className="h-10 w-auto max-w-[150px] object-contain opacity-90 hover:opacity-100 transition duration-300"
                   style={c.donker ? { filter: "brightness(0) saturate(100%) invert(14%) sepia(18%) saturate(1500%) hue-rotate(180deg) brightness(92%)" } : undefined}
                 />

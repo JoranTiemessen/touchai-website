@@ -30,6 +30,7 @@ export default function Footer() {
                   src="/logo.png"
                   alt="Touch AI Agency"
                   fill
+                  sizes="40px"
                   className="object-contain brightness-0 invert opacity-90"
                 />
               </div>

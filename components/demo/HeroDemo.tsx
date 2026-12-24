@@ -80,6 +80,7 @@ export default function HeroDemo() {
                   width={780}
                   height={660}
                   priority
+                  unoptimized
                   className="h-full w-full object-contain"
                 />
               )}

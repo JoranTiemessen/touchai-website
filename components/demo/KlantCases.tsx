@@ -3,11 +3,27 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { zichtbareCases } from "@/lib/cases";
 
 const Logo3D = dynamic(() => import("./Logo3D"), { ssr: false, loading: () => <div className="h-full w-full" /> });
 
 const cases = zichtbareCases();
+
+// 3D-logo (three.js) pas laden als de kaarten in de buurt van het scherm komen, niet bij het openen
+function LaatLogo3D({ slug, naam }: { slug: string; naam: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [laden, setLaden] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || laden) return;
+    if (!("IntersectionObserver" in window)) { setLaden(true); return; }
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setLaden(true); io.disconnect(); } }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [laden]);
+  return <div ref={ref} className="absolute inset-0">{laden ? <Logo3D slug={slug} naam={naam} /> : <div className="h-full w-full" />}</div>;
+}
 
 export default function KlantCases() {
   return (
@@ -28,7 +44,7 @@ export default function KlantCases() {
             <Link key={c.slug} href={`/cases/${c.slug}`} data-case className="case-kaart group block rounded-2xl bg-white overflow-hidden">
               <div className="relative h-[220px] case-podium">
                 {c.logo3d ? (
-                  <Logo3D slug={c.slug} naam={c.naam} />
+                  <LaatLogo3D slug={c.slug} naam={c.naam} />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center px-10">
                     <Image src={c.logo} alt={`Logo ${c.naam}`} width={320} height={90} className="case-logo-plat w-auto max-w-full h-14 object-contain" />

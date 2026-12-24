@@ -32,6 +32,7 @@ export default function Navbar() {
                 src="/logo.png"
                 alt="Touch AI Agency"
                 fill
+                sizes="64px"
                 className="object-contain"
                 priority
               />

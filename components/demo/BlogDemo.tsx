@@ -24,7 +24,7 @@ export default function BlogDemo() {
               <div className="relative aspect-[4/3] overflow-hidden blog-foto">
                 {p.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image.src} alt={p.image.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 ) : (
                   <div className="absolute inset-0" />
                 )}
