@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { getPublishedPosts } from "@/app/blog/posts";
 
-// Fotoplek per blog: alleen echte foto's of schermafbeeldingen (geen AI, geen stock).
-// Zolang er geen foto is, blijft het vlak een rustige plaatshouder.
-const fotos: Record<string, string> = {};
+// Beeld per blog: alleen echte foto's of schermafbeeldingen (geen AI, geen stock); bron = post.image.
 
 export default function BlogDemo() {
   const posts = getPublishedPosts().slice(0, 3);
@@ -24,13 +22,11 @@ export default function BlogDemo() {
           {posts.map((p) => (
             <Link key={p.slug} href={`/blog/${p.slug}`} className="blog-kaart group rounded-2xl bg-white overflow-hidden flex flex-col">
               <div className="relative aspect-[4/3] overflow-hidden blog-foto">
-                {fotos[p.slug] ? (
+                {p.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={fotos[p.slug]} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <img src={p.image.src} alt={p.image.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 ) : (
-                  <div className="absolute inset-0 grid place-items-center">
-                    <span className="label-mono" style={{ color: "#8AAFC9" }}>Foto volgt</span>
-                  </div>
+                  <div className="absolute inset-0" />
                 )}
                 <span className="absolute left-4 top-4 label-mono px-2.5 py-1 rounded-md bg-white/90" style={{ color: "#2A5E83" }}>{p.category}</span>
               </div>

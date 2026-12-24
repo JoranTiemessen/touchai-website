@@ -42,13 +42,20 @@ export default function BlogIndex() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-3xl p-8 flex flex-col transition-all duration-300 hover:-translate-y-1"
+                className="group rounded-3xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
                 style={{
                   background: "rgba(255,255,255,0.96)",
                   boxShadow: "0 4px 6px rgba(110,173,212,0.06), 0 12px 40px rgba(110,173,212,0.09), 0 1px 2px rgba(0,0,0,0.04)",
                   border: "1px solid rgba(110,173,212,0.14)",
                 }}
               >
+                {post.image && (
+                  <div className="relative aspect-[16/9] overflow-hidden border-b border-gray-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={post.image.src} alt={post.image.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  </div>
+                )}
+                <div className="p-8 flex flex-col flex-1">
                 <div className="flex items-center gap-3 mb-4">
                   <span className="label-mono" style={{ color: "#3474A0" }}>{post.category}</span>
                   <span className="text-xs text-gray-500">{post.readingMinutes} min lezen</span>
@@ -65,6 +72,7 @@ export default function BlogIndex() {
                       <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
+                </div>
                 </div>
               </Link>
             ))}

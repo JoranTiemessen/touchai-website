@@ -31,6 +31,7 @@ export const posts: Post[] = [
   {
     slug: "hoeveel-tijd-kost-repetitief-werk",
     ...BIJGEWERKT,
+    image: { src: "/blog/hoeveel-tijd-kost-repetitief-werk.webp", alt: "De keten van aanvraag tot betaling op onze site: welke stappen een agent al overneemt en welke nog met de hand gaan", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "joran",
     title: "Hoeveel tijd kost terugkerend werk je team?",
     description:
@@ -62,6 +63,7 @@ export const posts: Post[] = [
   {
     slug: "ai-agency-vs-losse-tools",
     ...BIJGEWERKT,
+    image: { src: "/blog/ai-agency-vs-losse-tools.webp", alt: "Wat we bouwen: van AI-sales-infrastructuur tot maatwerk, zoals op onze homepage", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "joran",
     title: "AI-agency of losse AI-tools: wat werkt voor het MKB?",
     description:
@@ -97,6 +99,7 @@ export const posts: Post[] = [
   {
     slug: "fulltime-medewerker-besparen-met-ai",
     ...BIJGEWERKT,
+    image: { src: "/blog/fulltime-medewerker-besparen-met-ai.webp", alt: "Eén brein met teams van agents voor mail, kennis, markt, financiën en projecten, uit de case van MethaPlanet", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "jesper",
     title: "Welke agents het meeste terugkerende werk overnemen",
     description:
@@ -125,6 +128,7 @@ export const posts: Post[] = [
   {
     slug: "wat-kost-een-medewerker-echt",
     ...BIJGEWERKT,
+    image: { src: "/blog/wat-kost-een-medewerker-echt.webp", alt: "De rekenhulp op onze homepage, met de CBS-uurkosten van €47,60", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "joran",
     title: "Wat een medewerker kost bovenop het brutosalaris",
     description:
@@ -157,6 +161,7 @@ export const posts: Post[] = [
   {
     slug: "ai-agent-vs-freelancer-vs-vaste-kracht",
     ...BIJGEWERKT,
+    image: { src: "/blog/ai-agent-vs-freelancer-vs-vaste-kracht.webp", alt: "Joran en Jesper Tiemessen, de oprichters van Touch AI", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "joran",
     title: "AI-agent, freelancer of vaste kracht: wat past bij welk werk",
     description:
@@ -185,6 +190,7 @@ export const posts: Post[] = [
   {
     slug: "7-processen-mkb-automatiseren",
     ...BIJGEWERKT,
+    image: { src: "/blog/7-processen-mkb-automatiseren.webp", alt: "Van werkbon naar factuur naar betaald, uit de case van JT Schoonmaak", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "jesper",
     title: "7 processen in het MKB die je vandaag kunt automatiseren",
     description:
@@ -215,6 +221,7 @@ export const posts: Post[] = [
   {
     slug: "wat-is-een-ai-workforce",
     ...BIJGEWERKT,
+    image: { src: "/blog/wat-is-een-ai-workforce.webp", alt: "De zes agents die we het vaakst bouwen, van aanvraag tot bewaking", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "jesper",
     title: "Waarom losse chatbots blijven steken, en wat agents anders doen",
     description:
@@ -242,6 +249,7 @@ export const posts: Post[] = [
   {
     slug: "offerte-agent-sneller-offreren",
     ...BIJGEWERKT,
+    image: { src: "/blog/offerte-agent-sneller-offreren.webp", alt: "Agents in het brein nemen offertes, facturen en planning over", herkomst: "schermafbeelding van touchaiagency.com (eigen site), 24-12" },
     author: "jesper",
     title: "De offerte-agent: van aanvraag naar concept-offerte",
     description:
