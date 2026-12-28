@@ -7,7 +7,19 @@ import Image from "next/image";
 import { useMag3D } from "./useMag3D";
 
 // 3D laadt pas in de browser, na de tekst
-const AgentBrein3D = dynamic(() => import("./AgentBrein3D"), { ssr: false, loading: () => <div className="h-full w-full" /> });
+// zolang het 3D-pakket laadt blijft het stilstaande beeld staan, dus geen leeg vlak
+const BreinBeeld = () => (
+  <Image
+    src="/brein-mobiel.webp"
+    alt="Het brein van puntjes met drie agents die het werk overnemen"
+    width={780}
+    height={660}
+    priority
+    unoptimized
+    className="h-full w-full object-contain"
+  />
+);
+const AgentBrein3D = dynamic(() => import("./AgentBrein3D"), { ssr: false, loading: () => <BreinBeeld /> });
 
 
 const stats = [
@@ -74,15 +86,7 @@ export default function HeroDemo() {
               {mag3D ? (
                 <AgentBrein3D className="h-full w-full" />
               ) : (
-                <Image
-                  src="/brein-mobiel.webp"
-                  alt="Het brein van puntjes met drie agents die het werk overnemen"
-                  width={780}
-                  height={660}
-                  priority
-                  unoptimized
-                  className="h-full w-full object-contain"
-                />
+                <BreinBeeld />
               )}
             </div>
             <div className="-mt-2 lg:-mt-24"><AgentStoet /></div>

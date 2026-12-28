@@ -167,7 +167,8 @@ export default function AgentBrein3D({ className = "" }: { className?: string })
     const stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-    const pr = Math.min(window.devicePixelRatio, 2);
+    // kleinere schermen: lagere resolutie, scheelt de telefoon veel rekenwerk
+    const pr = Math.min(window.devicePixelRatio, window.innerWidth < 1024 ? 1.5 : 2);
     renderer.setPixelRatio(pr);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     el.appendChild(renderer.domElement);
