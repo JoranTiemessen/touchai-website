@@ -281,6 +281,10 @@ p { text-wrap: pretty; }
 /* Tekst binnen de zwevende pill omkeren naar licht */
 .navpill a { color: rgba(226,236,246,0.82); }
 .navpill a:hover { color: #ffffff; }
+/* open mobiel menu: geen pil maar een kaart, anders wordt het een ovaal */
+.navpill.navpill-open { border-radius: 28px; }
+.navpill.navpill-open a:not(.btn-primary) { color: rgba(226,236,246,0.88); }
+.navpill.navpill-open a:not(.btn-primary):hover { color: #ffffff; background: rgba(255,255,255,0.06); }
 .navpill .text-gray-600 { color: rgba(226,236,246,0.82); }
 .navpill .text-gray-900,
 .navpill span[style*="0B1220"],

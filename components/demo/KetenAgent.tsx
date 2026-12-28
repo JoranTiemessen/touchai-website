@@ -36,6 +36,27 @@ export default function KetenAgent() {
   const [over, setOver] = useState<Set<number>>(new Set());
   const [lopen, setLopen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const stippen = useRef<(HTMLDivElement | null)[]>([]);
+  // gemeten middelpunt (x) en bovenkant (y) van elke stip, relatief aan de keten
+  const [maten, setMaten] = useState<{ x: number; y: number; w: number }[]>([]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const meet = () => {
+      const b = el.getBoundingClientRect();
+      setMaten(
+        stippen.current.map((d) => {
+          const r = d!.getBoundingClientRect();
+          return { x: r.left - b.left + r.width / 2, y: r.top - b.top, w: r.width };
+        })
+      );
+    };
+    meet();
+    const ro = new ResizeObserver(meet);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -64,13 +85,29 @@ export default function KetenAgent() {
           }
         });
       },
-      { threshold: 0.6 }
+      { threshold: 0.4 }
     );
     io.observe(el);
     return () => { io.disconnect(); timers.forEach(clearTimeout); };
   }, []);
 
   const aantalOver = over.size;
+
+  // de agent: groter op desktop, kleiner op mobiel; hij staat boven de stip waar hij is
+  const maat = maten[0] && maten[0].w >= 54 ? 56 : 40;
+  const doel = maten[plek < 0 ? 0 : plek];
+  const vorige = useRef(-1);
+  const naarLinks = plek >= 0 && maten[vorige.current] && doel ? doel.x < maten[vorige.current].x : false;
+  useEffect(() => { vorige.current = plek; }, [plek]);
+  // per rij een lijn van de eerste tot de laatste stip (desktop één rij, mobiel twee)
+  const rijen = Object.values(
+    maten.reduce<Record<number, { x0: number; x1: number; y: number; w: number }>>((acc, m) => {
+      const k = Math.round(m.y);
+      const r = acc[k];
+      acc[k] = r ? { ...r, x0: Math.min(r.x0, m.x), x1: Math.max(r.x1, m.x) } : { x0: m.x, x1: m.x, y: m.y, w: m.w };
+      return acc;
+    }, {})
+  );
 
   return (
     <section id="ai-team" className="relative py-24 md:py-32 overflow-hidden">
@@ -88,22 +125,31 @@ export default function KetenAgent() {
 
         {/* de keten */}
         <div className="relative mb-16" ref={ref}>
-          {/* de lopende agent, alleen op brede schermen waar de keten op één rij staat */}
-          <div
-            className="hidden md:block absolute z-10 transition-[left] duration-[650ms] ease-in-out"
-            style={{ top: -74, left: plek < 0 ? "-4%" : `calc(${(plek + 0.5) / 8 * 100}% - 28px)`, opacity: plek < 0 ? 0 : 1 }}
-            aria-hidden="true"
-          >
-            <AgentFiguur lopen={lopen} maat={56} />
-          </div>
-          <div className="hidden md:block absolute left-[6%] right-[6%] top-[27px] h-[3px] bg-gray-200" />
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-y-8">
+          {/* de lopende agent: loopt de rij af, op mobiel daarna terug naar de tweede rij */}
+          {doel && (
+            <div
+              className="absolute z-10 transition-[left,top,opacity] duration-[650ms] ease-in-out"
+              style={{
+                top: doel.y - maat * 1.18 - 8,
+                left: plek < 0 ? doel.x - maat / 2 - 40 : doel.x - maat / 2,
+                opacity: plek < 0 ? 0 : 1,
+              }}
+              aria-hidden="true"
+            >
+              <AgentFiguur lopen={lopen} links={naarLinks && lopen} maat={maat} />
+            </div>
+          )}
+          {rijen.map((r) => (
+            <div key={r.y} className="absolute h-[3px] bg-gray-200" style={{ left: r.x0, width: r.x1 - r.x0, top: r.y + r.w / 2 - 1.5 }} aria-hidden="true" />
+          ))}
+          <div className="grid grid-cols-4 md:grid-cols-8 gap-y-16 md:gap-y-8">
             {stations.map((s, i) => {
               const isOver = over.has(i);
               return (
               <div key={s.lb} className="relative text-center px-1">
                 <div
-                  className="w-[54px] h-[54px] rounded-full mx-auto mb-4 grid place-items-center transition-all duration-500"
+                  ref={(d) => { stippen.current[i] = d; }}
+                  className="w-[44px] h-[44px] md:w-[54px] md:h-[54px] rounded-full mx-auto mb-3 md:mb-4 grid place-items-center transition-[background-color,box-shadow,border-color] duration-500"
                   style={
                     isOver
                       ? { background: "#4A8EBB", boxShadow: "0 0 0 10px rgba(74,142,187,0.16)" }
@@ -118,7 +164,7 @@ export default function KetenAgent() {
                     </svg>
                   )}
                 </div>
-                <div className={`text-[13px] font-bold uppercase tracking-wide ${s.m ? "text-gray-900" : "text-gray-400"}`}>
+                <div className={`text-[10px] min-[375px]:text-[11px] md:text-[13px] font-bold uppercase tracking-normal md:tracking-wide ${s.m ? "text-gray-900" : "text-gray-400"}`}>
                   {s.lb}
                 </div>
                 {s.m && (
