@@ -149,7 +149,7 @@ export default function KetenAgent() {
               <div key={s.lb} className="relative text-center px-1">
                 <div
                   ref={(d) => { stippen.current[i] = d; }}
-                  className="w-[44px] h-[44px] md:w-[54px] md:h-[54px] rounded-full mx-auto mb-3 md:mb-4 grid place-items-center transition-all duration-500"
+                  className="w-[44px] h-[44px] md:w-[54px] md:h-[54px] rounded-full mx-auto mb-3 md:mb-4 grid place-items-center transition-[background-color,box-shadow,border-color] duration-500"
                   style={
                     isOver
                       ? { background: "#4A8EBB", boxShadow: "0 0 0 10px rgba(74,142,187,0.16)" }
@@ -164,7 +164,7 @@ export default function KetenAgent() {
                     </svg>
                   )}
                 </div>
-                <div className={`text-[11px] md:text-[13px] font-bold uppercase tracking-normal md:tracking-wide ${s.m ? "text-gray-900" : "text-gray-400"}`}>
+                <div className={`text-[10px] min-[375px]:text-[11px] md:text-[13px] font-bold uppercase tracking-normal md:tracking-wide ${s.m ? "text-gray-900" : "text-gray-400"}`}>
                   {s.lb}
                 </div>
                 {s.m && (

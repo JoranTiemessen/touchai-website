@@ -17,7 +17,12 @@ export default function Navbar() {
     if (!menuOpen) return;
     const vorige = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = vorige; };
+    // breed scherm (bv. telefoon naar liggend): menu en knop verdwijnen, dus menu dicht en slot eraf
+    const breed = window.matchMedia("(min-width: 768px)");
+    const sluit = () => { if (breed.matches) setMenuOpen(false); };
+    sluit();
+    breed.addEventListener("change", sluit);
+    return () => { document.body.style.overflow = vorige; breed.removeEventListener("change", sluit); };
   }, [menuOpen]);
 
   const navLinks = [

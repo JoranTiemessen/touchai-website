@@ -9,18 +9,20 @@ export function useMag3D() {
   const [mag, setMag] = useState(false);
   useEffect(() => {
     const stil = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (stil.matches) return;
-    if (window.matchMedia("(min-width: 1024px)").matches) {
-      setMag(true);
-      return;
-    }
+    const breed = window.matchMedia("(min-width: 1024px)");
     const events = ["touchstart", "pointerdown", "scroll", "wheel", "keydown"] as const;
-    const start = () => {
-      events.forEach((e) => window.removeEventListener(e, start));
-      setMag(true);
+    const start = () => { stop(); if (!stil.matches) setMag(true); };
+    const stop = () => events.forEach((e) => window.removeEventListener(e, start));
+    const kies = () => {
+      stop();
+      if (stil.matches) setMag(false);
+      else if (breed.matches) setMag(true);
+      else events.forEach((e) => window.addEventListener(e, start, { passive: true }));
     };
-    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
-    return () => events.forEach((e) => window.removeEventListener(e, start));
+    kies();
+    stil.addEventListener("change", kies);
+    breed.addEventListener("change", kies);
+    return () => { stop(); stil.removeEventListener("change", kies); breed.removeEventListener("change", kies); };
   }, []);
   return mag;
 }
